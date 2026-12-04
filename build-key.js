@@ -101,5 +101,6 @@ const data = {companies, gf: G.gf, sectors, sources, chips, prompts, ccView: GS.
 let html = fs.readFileSync("key.src.html", "utf8")
   .replace("__DATA__", () => JSON.stringify(data).replace(/</g, "\\u003c"))
   .replace("https://claude.ai/artifact/__SELF__", "https://claude.ai/artifact/" + (self || "__SELF__"));
-fs.writeFileSync("key-sussex.html", html);
+fs.mkdirSync("public", { recursive: true });
+fs.writeFileSync("public/index.html", html);
 console.log("ok", html.length);
