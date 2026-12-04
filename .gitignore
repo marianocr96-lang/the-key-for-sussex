@@ -1,0 +1,14 @@
+# LBS personal data and school documents: private artifact only
+network-data.json
+materials/
+*.xlsx
+
+# Built page (it embeds network-data.json when that file exists)
+key-sussex.html
+
+# Secrets and local tooling
+.env
+.env.*
+.auth/
+node_modules/
+.claude/settings.local.json

@@ -1,0 +1,1143 @@
+<title>The Key for Sussex</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column on warm paper. Home = ask box + two chapter tiles; chapters open as their own views (hash routes). */
+:root{
+  --bg:#f5f0e6; --surface:#fffdf8; --sunk:#efe8da; --fg:#2a251d; --muted:#766c5b; --line:#e3d9c6;
+  --accent:#3e5c4e; --accent-ink:#ffffff; --late:#a33a24; --ok:#3e7a52;
+  --font:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1915; --surface:#25211b; --sunk:#201c17; --fg:#ede6d8; --muted:#b0a591; --line:#3a342a;
+  --accent:#9cc3ad; --accent-ink:#13201a; --late:#f08a70; --ok:#8fd0a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --surface:#25211b; --sunk:#201c17; --fg:#ede6d8; --muted:#b0a591; --line:#3a342a;
+  --accent:#9cc3ad; --accent-ink:#13201a; --late:#f08a70; --ok:#8fd0a3; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--fg); font-family:var(--font); font-size:16px; line-height:1.6}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.wrap{max-width:78rem; margin:0 auto; padding-block:1.5rem 4rem; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.top{display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem}
+.brand{font-weight:600; text-decoration:none; color:var(--fg); font-size:.95rem}
+.lang{display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+.lang button{border:0; background:none; padding:.35rem .7rem; font-size:.82rem; cursor:pointer; color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+h1{font-size:clamp(1.6rem,5vw,2.1rem); line-height:1.2; font-weight:600; margin:0 0 .4rem; letter-spacing:-.01em; text-wrap:balance}
+h2{font-size:1.2rem; font-weight:600; margin:2rem 0 .6rem}
+h3{font-size:1rem; font-weight:600; margin:0}
+.lede{color:var(--muted); margin:0 0 1.2rem; max-width:48rem}
+/* shell: side nav + content */
+.shell{display:grid; grid-template-columns:14.5rem minmax(0,1fr); gap:2.6rem; align-items:start}
+.side{position:sticky; top:1rem; display:grid; gap:.15rem; font-size:.92rem}
+.side a{display:block; text-decoration:none; color:var(--fg); padding:.42rem .7rem; border-radius:8px}
+.side a:hover{background:var(--sunk)}
+.side a[aria-current="page"]{background:var(--surface); border:1px solid var(--line); font-weight:600}
+.side .sub{padding-left:1.5rem; font-size:.86rem; color:var(--muted)}
+.side .sub[aria-current="page"]{color:var(--fg)}
+.side .lab{font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:.9rem .7rem .15rem}
+.side .lab:first-child{margin-top:0}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr; gap:1rem}
+  .side{position:static; display:flex; gap:.35rem; overflow-x:auto; padding-bottom:.4rem; scrollbar-width:thin}
+  .side .lab{display:none}
+  .side a, .side .sub{white-space:nowrap; padding:.35rem .75rem; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--fg); font-size:.85rem}
+}
+.small{font-size:.85rem; color:var(--muted)}
+.back{display:inline-block; text-decoration:none; font-size:.9rem; margin-bottom:1rem}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.1rem}
+.btn{border:1px solid var(--line); background:var(--surface); border-radius:9px; padding:.5rem .9rem; cursor:pointer; font-weight:500; min-height:2.5rem}
+.btn.pri{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.chip{display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:.35rem .8rem; font-size:.88rem; cursor:pointer; margin:.25rem .3rem 0 0; color:var(--fg); text-decoration:none}
+.chip:hover{border-color:var(--accent)}
+.tag{display:inline-block; font-size:.75rem; background:var(--sunk); color:var(--muted); border-radius:6px; padding:.05rem .45rem; margin:.25rem .25rem 0 0}
+
+/* home */
+.ask{display:flex; gap:.5rem; margin:.6rem 0 .4rem}
+.ask input{flex:1; min-width:0; border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:.7rem .9rem; font-size:16px}
+.chapters{display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:.8rem; margin-top:1.8rem}
+a.chap{display:flex; flex-direction:column; gap:.3rem; text-decoration:none; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem}
+a.chap:hover{border-color:var(--accent)}
+.chap .n{font-size:.78rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase}
+.chap b{font-size:1.15rem; font-weight:600}
+.chap .go{margin-top:auto; padding-top:.5rem; font-size:.88rem; color:var(--accent)}
+.soon{margin-top:.8rem; font-size:.88rem; color:var(--muted)}
+.rowlink{display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--fg); padding:.8rem 0; border-top:1px solid var(--line)}
+
+/* assistant */
+.phase{background:var(--sunk); border-radius:12px; padding:.9rem 1rem; margin-bottom:1rem; font-size:.95rem}
+.sectors{display:grid; grid-template-columns:repeat(auto-fill,minmax(13rem,1fr)); gap:.6rem}
+.sector{text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; cursor:pointer}
+.sector[aria-expanded="true"]{border-color:var(--accent); grid-column:1/-1}
+.sector .sub{display:block; font-size:.85rem; color:var(--muted); margin-top:.15rem}
+.sdetail{margin-top:.7rem; cursor:default}
+.sdetail p{margin:.2rem 0 .6rem; font-size:.95rem}
+.cos{display:grid; gap:.4rem}
+.co{border:1px solid var(--line); border-radius:10px; background:var(--bg)}
+.co > button{width:100%; display:flex; justify-content:space-between; gap:.6rem; align-items:center; border:0; background:none; padding:.6rem .8rem; cursor:pointer; text-align:left}
+.co > button span{font-size:.78rem; color:var(--muted); white-space:nowrap}
+.co .cbody{padding:0 .8rem .8rem; font-size:.92rem}
+.nav3{display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.6rem; margin-top:1.4rem}
+.nav3 a{display:block; text-decoration:none; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem}
+.nav3 a span{display:block; font-size:.85rem; color:var(--muted)}
+
+/* sectors: each has its own soft tint + side bar so they read as content, not navigation */
+.sector{--tint:#eceff3; --bar:#5b6b82; background:var(--tint) !important; border:1px solid transparent !important; border-left:5px solid var(--bar) !important}
+.sector[aria-expanded="true"]{border-color:var(--bar) !important}
+.s-bigtech{--tint:#e4ecf6; --bar:#4a6f9e} .s-consumer{--tint:#f6e5e8; --bar:#a8505e} .s-fintech{--tint:#e2efe6; --bar:#3f7d5a}
+.s-ai{--tint:#ebe7f5; --bar:#6c58a0} .s-climate{--tint:#e2efed; --bar:#2f7f78} .s-health{--tint:#f6eadd; --bar:#a8672e}
+.sector .co{background:var(--surface)}
+@media (prefers-color-scheme: dark){
+  .s-bigtech{--tint:#1f2733; --bar:#7fa3d1} .s-consumer{--tint:#33222a; --bar:#d88c98} .s-fintech{--tint:#1e2e25; --bar:#86c49e}
+  .s-ai{--tint:#29243a; --bar:#a996d8} .s-climate{--tint:#1c2e2c; --bar:#76c2ba} .s-health{--tint:#33281d; --bar:#d9a06a}}
+
+/* sources diagram: LBS sources (left) and external (right) wired to "You" */
+.map{position:relative; display:grid; grid-template-columns:1fr 11rem 1fr; gap:0 3rem; align-items:center; margin-top:1rem}
+.wires{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible}
+.wires path{fill:none}
+.hub{display:flex; flex-direction:column; align-items:center; gap:.35rem; font-weight:600; font-size:.9rem; position:relative; z-index:1}
+.hub .thinker{width:10.5rem; height:auto; display:block}
+.thinker .jumper{fill:#14325f} .thinker .skin{fill:#e7c09a} .thinker .hair{fill:#3b2a1d} .thinker .ink{fill:#2a251d}
+.thinker .bub{fill:var(--surface); stroke:var(--line); stroke-width:1.5} .thinker .q{fill:var(--accent); font:600 30px var(--font)}
+.hub .hl{text-align:center; line-height:1.25} .hub .hl small{display:block; font-weight:400; color:var(--muted); font-size:.76rem}
+.grp{display:grid; gap:.5rem; position:relative; z-index:1}
+.grp.l{--wire:var(--accent)} .grp.r{--wire:#a8834f}
+.grp .gt{font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); display:flex; align-items:center; gap:.4rem}
+.grp .gt i{width:.6rem; height:.6rem; border-radius:50%; background:var(--wire)}
+.node{border:1px solid var(--line); border-left:3px solid var(--wire); background:var(--surface); border-radius:10px; position:relative}
+.node.on{border-color:var(--wire); background:var(--sunk)}
+.node .nb{display:block; width:100%; text-align:left; background:none; border:0; padding:.55rem .75rem .45rem; cursor:pointer; color:var(--fg)}
+.nlinks{display:flex; flex-wrap:wrap; gap:.25rem .8rem; padding:0 .75rem .55rem; font-size:.8rem}
+.nlinks a{text-decoration:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .nlinks a:hover{text-decoration:underline}
+.node small{display:block; color:var(--muted); font-size:.8rem}
+.types{display:flex; flex-wrap:wrap; gap:.15rem .6rem; margin-top:.35rem}
+.ty{font-size:.72rem; display:inline-flex; align-items:center; gap:.3rem; color:var(--muted)}
+.ty::before{content:""; width:.55rem; height:.55rem; border-radius:50%; background:var(--c); flex:none}
+.ty.t-people{--c:#4a6f9e} .ty.t-jobs{--c:#c06a28} .ty.t-practice{--c:#2f8a6a} .ty.t-insight{--c:#8a5aa6}
+.legend{display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; margin:.5rem 0 0} .legend .ty{font-size:.82rem; color:var(--fg)}
+.srcd{margin-top:1rem; border-left:4px solid var(--wire,var(--accent))}
+.srcd .best{background:var(--sunk); border-radius:8px; padding:.5rem .7rem; margin:.5rem 0 .7rem; font-size:.92rem}
+.srcd ul,.srcd ol{margin:.3rem 0 .8rem; padding-left:1.2rem} .srcd li{margin:.25rem 0}
+.srcd h4{font-size:.9rem; font-weight:600; margin:.9rem 0 .2rem}
+.srcd .what{margin:.4rem 0 .2rem}
+.res{list-style:none; padding:0 !important; display:grid; gap:.4rem}
+.res li{display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .5rem; border:1px solid var(--line); border-radius:9px; padding:.5rem .7rem; background:var(--bg)}
+.res .tag{font-size:.7rem; border-radius:99px; padding:.05rem .5rem; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.res .tag.file{border-color:var(--accent); color:var(--accent)}
+.res .note{flex-basis:100%; font-size:.8rem; color:var(--muted)}
+.res button.linkish{background:none; border:0; padding:0; color:var(--accent); font:inherit; text-decoration:underline; cursor:pointer}
+.ccv{margin:.7rem 0 .2rem; padding:.6rem .75rem; border-radius:9px; background:var(--surface); border:1px dashed var(--line); font-size:.9rem}
+.ccv b{font-weight:600}
+.nums{width:100%; border-collapse:collapse; font-size:.86rem; margin-top:.6rem}
+.nums th,.nums td{padding:.35rem .4rem; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums}
+.nums th:first-child,.nums td:first-child{text-align:left}
+.nums th{font-weight:500; color:var(--muted); font-size:.78rem}
+.nums tr.tot td{font-weight:600}
+.emps{display:grid; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.3rem .9rem; margin:.6rem 0 0; padding:0; list-style:none; font-size:.86rem}
+.emps li{display:grid; grid-template-columns:1fr auto; gap:.5rem; align-items:center}
+.emps .bar{grid-column:1/-1; height:4px; border-radius:2px; background:var(--accent); opacity:.55}
+.emps small{color:var(--muted)}
+.plans{width:100%; border-collapse:collapse; font-size:.88rem; margin:.3rem 0 .4rem}
+.plans th{text-align:left; font-weight:600; vertical-align:top; padding:.45rem .6rem .45rem 0; width:30%; border-top:1px solid var(--line)}
+.plans td{padding:.45rem 0; border-top:1px solid var(--line); vertical-align:top}
+/* network */
+.filters{display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:.6rem; margin:1rem 0 .6rem}
+.filters label{display:flex; flex-direction:column; gap:.2rem; font-size:.78rem; color:var(--muted)}
+.filters select,.filters input{border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:.5rem .6rem; font-size:.95rem; color:var(--fg)}
+.ntable{width:100%; border-collapse:collapse; font-size:.88rem}
+.ntable th{text-align:left; font-weight:500; color:var(--muted); font-size:.76rem; text-transform:uppercase; letter-spacing:.04em; padding:.45rem .5rem; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface)}
+.ntable td{padding:.5rem .5rem; border-bottom:1px solid var(--line); vertical-align:top}
+.ntable td.em a{word-break:break-all}
+.ntable small{color:var(--muted)}
+.cochips{display:flex; flex-wrap:wrap; gap:.2rem; margin:.3rem 0 .8rem}
+.cochips .chip{font-size:.8rem; padding:.25rem .65rem}
+@media (max-width:700px){ .ntable thead{display:none} .ntable tr{display:grid; grid-template-columns:1fr auto; padding:.55rem 0; border-bottom:1px solid var(--line)} .ntable td{border:0; padding:.1rem 0} .ntable td.em{grid-column:1/-1} }
+/* materials */
+.mats{display:grid; grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); gap:.7rem; margin-top:.6rem}
+.mat{display:flex; flex-direction:column; gap:.35rem}
+.mat p{margin:0; font-size:.9rem}
+.mat .meta{font-size:.78rem; color:var(--muted)}
+.mat .acts{margin-top:auto; padding-top:.4rem; display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.dlsheet pre{white-space:pre-wrap; word-break:break-word; font:400 .8rem/1.5 ui-monospace,Consolas,monospace; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:.75rem; max-height:22rem; overflow:auto}
+
+/* chat: assistant avatar + bottom bar */
+.av{flex:none; width:2.3rem; height:2.3rem; border-radius:50%; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center}
+.av svg{width:58%; height:58%}
+.chatbar{position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--bg); border-top:1px solid var(--line); padding:.6rem max(16px, env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px)); box-shadow:0 -6px 18px rgba(0,0,0,.05)}
+.chatbar form{max-width:60rem; margin:0 auto; display:flex; gap:.55rem; align-items:center}
+.chatbar input{flex:1; min-width:0; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:.65rem 1rem; font-size:16px}
+.chatbar .send{flex:none; border:0; background:var(--accent); color:var(--accent-ink); border-radius:50%; width:2.6rem; height:2.6rem; cursor:pointer; font-size:1.1rem}
+body.has-bar .wrap{padding-bottom:7rem}
+.botrow{display:flex; gap:.6rem; align-items:flex-start} .botrow .av{width:2rem; height:2rem; margin-top:.2rem} .botrow .msg{flex:1; min-width:0}
+
+/* company */
+.facts{display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0}
+.fact{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.5rem .8rem; font-size:.85rem}
+.fact b{display:block; font-size:1.1rem; font-weight:600}
+.sec{margin-top:1rem}
+.sec ul,.sec ol{margin:.3rem 0; padding-left:1.2rem} .sec li{margin:.3rem 0}
+.people{display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:.5rem}
+.person{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.6rem .75rem; font-size:.9rem; min-width:0}
+.person b{font-weight:600}
+
+/* ask */
+.thread{display:grid; gap:.7rem; margin-top:1rem}
+.msg{padding:.75rem .95rem; border-radius:12px; max-width:100%; overflow-wrap:anywhere}
+.msg.me{background:var(--fg); color:var(--bg); justify-self:end; max-width:85%}
+.msg.bot{background:var(--surface); border:1px solid var(--line)}
+.msg.bot p{margin:.2rem 0 .5rem} .msg.bot ul{margin:.2rem 0; padding-left:1.1rem}
+.msg .src{font-size:.78rem; color:var(--muted); margin-top:.4rem}
+
+/* crm */
+.agenda li,.plain li{list-style:none}
+.agenda{margin:0; padding:0}
+.agenda li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.7rem; align-items:center; padding:.6rem 0; border-top:1px solid var(--line)}
+.agenda li:first-child{border-top:0}
+.agenda input{width:1.25rem; height:1.25rem; accent-color:var(--accent)}
+.who{cursor:pointer; min-width:0} .who .w1{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .who .w2{font-size:.85rem; color:var(--muted)}
+.when{font-size:.8rem; color:var(--muted); white-space:nowrap} .when.late{color:var(--late)}
+.board{display:flex; gap:.6rem; overflow-x:auto; padding-bottom:.8rem; align-items:flex-start; scroll-snap-type:x proximity}
+.col{flex:0 0 14rem; background:var(--sunk); border-radius:12px; padding:.55rem; display:grid; gap:.45rem; scroll-snap-align:start}
+.col.over{outline:2px dashed var(--accent)}
+.col h4{margin:0; font-size:.82rem; font-weight:600; display:flex; justify-content:space-between}
+.col h4 span{color:var(--muted); font-weight:400}
+.ccard{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.55rem .65rem; cursor:pointer; font-size:.9rem}
+.ccard b{font-weight:600; display:block} .ccard small{color:var(--muted)}
+.ccard select{margin-top:.4rem; width:100%; border:1px solid var(--line); background:var(--bg); border-radius:7px; padding:.3rem; font-size:.82rem}
+.form{display:grid; grid-template-columns:1fr 1fr; gap:.6rem}
+.form label{display:flex; flex-direction:column; gap:.2rem; font-size:.8rem; color:var(--muted)}
+.form input,.form select,.form textarea{border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:.5rem .6rem; font-size:.95rem; color:var(--fg)}
+.form .full{grid-column:1/-1}
+textarea{min-height:6rem; resize:vertical; width:100%}
+.stagechips{display:flex; flex-wrap:wrap; gap:.3rem}
+.stagechips button{border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:.3rem .65rem; font-size:.82rem; cursor:pointer}
+.stagechips button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.log{margin:.4rem 0 0; padding:0; font-size:.85rem} .log li{list-style:none; display:grid; grid-template-columns:5.5rem 1fr; gap:.5rem; padding:.25rem 0; border-top:1px solid var(--line)}
+.log li span{color:var(--muted)}
+.banner{background:var(--sunk); border-radius:10px; padding:.6rem .85rem; font-size:.9rem; margin:.6rem 0}
+.bar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between; margin:.6rem 0}
+
+/* CRM home */
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; margin:.6rem 0}
+.kpi{background:var(--sunk); border-radius:12px; padding:.7rem .8rem; display:flex; flex-direction:column; gap:.1rem; min-width:0}
+.kpi .kl,.kpi .ks{font-size:.78rem; color:var(--muted)} .kpi b{font-size:1.6rem; font-weight:600; line-height:1.2} .kpi b.late{color:var(--late)} .kpi .up{color:#2f8a6a}
+.insight{margin:.2rem 0 1rem; font-size:.98rem}
+.sbars{display:grid; grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr) 2rem; gap:.35rem .6rem; align-items:center; font-size:.85rem}
+.sb{height:.5rem; background:var(--sunk); border-radius:4px; overflow:hidden} .sb i{display:block; height:100%; background:var(--accent); border-radius:4px}
+.sbars b{font-weight:600; text-align:right}
+.agenda li{grid-template-columns:auto minmax(0,1fr) auto auto} .agenda .dot{width:1.25rem}
+.icon{border:0; background:none; cursor:pointer; font-size:1rem; padding:.2rem .3rem; border-radius:6px} .icon:hover{background:var(--sunk)}
+.when.due{color:var(--accent); font-weight:600} h3.late{color:var(--late)}
+.ccard .nx{display:block; margin-top:.2rem; color:var(--fg); font-size:.78rem}
+.addcrm{border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:999px; padding:.1rem .55rem; font-size:.75rem; cursor:pointer; margin-top:.25rem}
+.addcrm:disabled{cursor:default}
+.myprof{margin:.5rem 0; font-size:.88rem} .myprof summary{cursor:pointer; color:var(--muted)}
+.msgs{margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--line)}
+@media (max-width:700px){ .kpis{grid-template-columns:1fr 1fr} .board{flex-direction:column; overflow:visible} .board .col{flex:none; width:100%; box-sizing:border-box} }
+
+/* add-ons */
+.prompt{margin-top:.8rem}
+.prompt .hd{display:flex; justify-content:space-between; gap:1rem; align-items:start}
+.prompt pre{white-space:pre-wrap; word-break:break-word; font:400 .82rem/1.55 ui-monospace,Consolas,monospace; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:.75rem; margin:.6rem 0 0; max-height:14rem; overflow:auto}
+
+@media (max-width:640px){
+  .map{grid-template-columns:1fr; gap:.9rem} .hub{order:-1; flex-direction:row; justify-content:flex-start; gap:.7rem} .hub .thinker{width:6.5rem}
+  .wires{display:none}
+  .grp{margin-left:1.75rem; padding-left:1rem; border-left:2px solid var(--wire)}
+  .grp .node::before{content:""; position:absolute; left:calc(-1rem - 5px); top:50%; width:1rem; border-top:2px solid var(--wire)}
+  .form{grid-template-columns:1fr}
+  .col{flex-basis:80vw}
+  .prompt .hd{flex-direction:column} .prompt .btn{width:100%}
+  .form input,.form select,.form textarea,.ccard select{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <div class="top"><a class="brand" href="#home">The Key for Sussex</a>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="es">ES</button></div></div>
+  <div class="shell"><nav class="side" id="side" aria-label="Chapters"></nav><main id="app"></main></div>
+</div>
+<div class="chatbar" id="chatbar" hidden><form id="barask"><span class="av" title="Recruiting assistant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21.5c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg></span><input id="bq" aria-label="Ask the recruiting assistant"><button class="send" aria-label="Send">↑</button></form></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const CO = D.companies, SECTORS = D.sectors, SOURCES = D.sources;
+const STAGES = ["To contact","Message sent","Follow-up sent","Coffee chat booked","Coffee chat done","Referred","Applied","Interviewing","Offer","Closed"];
+const SELF = "https://claude.ai/artifact/__SELF__";
+let lang = "en"; try { lang = localStorage.getItem("tks-lang") || "en"; } catch(e) {}
+const T = {
+  en: {hi:"Hi, what are you looking for today?", hiSub:"Ask in English or Spanish about Tech internships, LBS students and alumni, or how to practise for online tests.", ask:"Ask", ph:"Who from LBS interned at Spotify?",
+    ch1:"Chapter 1", ch1t:"Internship Recruiting Assistant", ch1s:"Phase 1: Technology industry", ch2:"Chapter 2", ch2t:"My CRM", ch2s:"Your networking pipeline by stage",
+    open:"Open", addons:"Add-ons", addonsS:"Prompts to tailor the tool to you", soon:"Coming next: Consulting, Finance and other industries.",
+    back:"← Home", backA:"← Recruiting Assistant", phase:"Phase 1 covers the Technology industry: what each sector does, which companies hire MBA interns, where to find information and who to ask. Other industries come in later phases.",
+    sectors:"Tech sectors", sectorsS:"Tap a sector to see what it does and example companies. Tap a company for details.",
+    srcT:"Where to find information", srcS:"Every source you can use, at LBS and outside. Tap one to see what you can get from it.", askT:"Ask a question", askS:"Students and alumni, practice links, timelines.",
+    compT:"Company guides", compS:"Process, timing, practice questions and LBS people.",
+    full:"Open full company guide", inGuide:"in this guide", example:"example", notChecked:"Example of the sector. Internship programme not checked yet.",
+    you:"You", lbs:"LBS", ext:"External", get:"What you get", how:"How to use it", hubT:"LBS student", hubS:"MBA · Tech internship",
+    whatT:"What it is", stepsT:"How to get in", techT:"For Tech recruiting", resT:"Documents and links", tagLbs:"LBS login", tagWeb:"Website", tagFile:"Download",
+    ccvT:"Career Centre view", numT:"Tech internships at LBS, 2022–2025", numS:"Counts from the Career Centre's MBA internship directories. Only counts: no names.", numSub:"By Tech subsector", numEmp:"Companies with two or more LBS MBA interns", numUk:"in the UK", numTot:"All Tech", numAll:"All internships", dlB:"Download",
+    dlSheet:"Your file", dlNo:"Downloads aren't available here: copy the text instead.",
+    askAgain:"Not what you needed?", askClaude:"Ask Claude", thinking:"Thinking…", noClaude:"Claude isn't available in this view. Try the suggested questions.",
+    crmT:"My CRM", crmS:"Private to you: only you see your contacts.", signIn:"Sign in to claude.ai to keep your own CRM.", loading:"Loading your contacts…",
+    today:"Today and this week", none:"Nothing due in the next 7 days.", add:"+ Contact", importB:"Import", weekly:"Weekly update", board:"Pipeline",
+    empty:"Add your first contact or import a list.", name:"Name", company:"Company", role:"Role", stage:"Stage", next:"Next step", due:"Date", email:"Email", li:"LinkedIn URL (https://…)", notes:"Notes", save:"Save", close:"Close", del:"Delete", sure:"Tap again to delete", history:"History",
+    impT:"Import contacts", impS:"Paste one contact per line: Name, Company, Role, Stage. Commas or tabs both work, and Role and Stage are optional.", impB:"Import", copy:"Copy", copied:"Copied", sel:"Selected: press Ctrl+C",
+    ty:{people:"People & alumni", jobs:"Jobs & deadlines", practice:"Test & interview practice", insight:"Company insight"}, legend:"Each source gives you different kinds of information:", bestFor:"Best for", tapHint:"Tap a source: what it is, how to get in, what to use for Tech, and its documents.",
+    greet:"Hi! I'm your recruiting assistant. Ask me who from LBS worked or interned at a Tech company, how to practise for online tests, or when a company hires.", barPh:"Ask me about Tech recruiting…",
+    navHome:"Home", navSec:"Tech sectors", navSrc:"Where to find information", navNet:"LBS Alumni Network", navCo:"Company guides", navMat:"Key materials", ch3:"Chapter 3",
+    netT:"LBS Alumni Network", netS:"Who from LBS interned where, from the Career Centre's internship directories (summers 2022–2025). Filter by sector, then write to the people closest to your target.", netNote:"Shared by the Career Centre for LBS students' own networking. Don't share it outside LBS.", fSector:"Sector", fCohort:"Class", fProg:"Programme", fQ:"Search name or company", all:"All", nRes:"internships", nCos:"companies", nTop:"Most frequent companies", thName:"Name", thEmail:"Email", thCo:"Company", thArea:"Area", thCountry:"Country", thSummer:"Summer", more:"Show more", none2:"No one matches these filters.", noNet:"The directory data isn't loaded in this copy.",
+    matT:"Key materials", matS:"Career Centre templates and guides for CVs, cover letters, outreach and interviews, plus our own outreach templates. Download them here.", matDl:"Download", matSrc:"Source", plansT:"Plans and prices",
+    addT:"Add-ons", addS:"This guide is shared. To add industries, people or features, copy a prompt into your own Claude chat and fill in the [BRACKETS]. Start with \"Make your own copy\"."},
+  es: {hi:"Hola, ¿qué buscas hoy?", hiSub:"Pregunta en inglés o español sobre internships de Tech, alumnos y exalumnos de LBS o cómo practicar los tests online.", ask:"Preguntar", ph:"¿Quién de LBS hizo internship en Spotify?",
+    ch1:"Capítulo 1", ch1t:"Internship Recruiting Assistant", ch1s:"Fase 1: Industria de Tecnología", ch2:"Capítulo 2", ch2t:"Mi CRM", ch2s:"Tu pipeline de networking por etapa",
+    open:"Abrir", addons:"Add-ons", addonsS:"Prompts para adaptar la herramienta a ti", soon:"Próximamente: Consulting, Finance y otras industrias.",
+    back:"← Inicio", backA:"← Recruiting Assistant", phase:"La Fase 1 cubre la industria de Tecnología: qué hace cada sector, qué empresas contratan internos MBA, dónde encontrar información y a quién preguntar. Las otras industrias vienen en fases siguientes.",
+    sectors:"Sectores de Tech", sectorsS:"Toca un sector para ver qué hace y empresas de ejemplo. Toca una empresa para ver el detalle.",
+    srcT:"Dónde encontrar información", srcS:"Todas las fuentes que puedes usar, en LBS y fuera. Toca una para ver qué obtienes de ella.", askT:"Hacer una pregunta", askS:"Alumnos, links de práctica, fechas.",
+    compT:"Guías por empresa", compS:"Proceso, fechas, preguntas de práctica y gente de LBS.",
+    full:"Abrir la guía de la empresa", inGuide:"en esta guía", example:"ejemplo", notChecked:"Ejemplo del sector. Programa de internship aún no verificado.",
+    you:"Tú", lbs:"LBS", ext:"Externas", get:"Qué obtienes", how:"Cómo usarla", hubT:"Estudiante de LBS", hubS:"MBA · internship en Tech",
+    whatT:"Qué es", stepsT:"Cómo entrar", techT:"Para recruiting en Tech", resT:"Documentos y links", tagLbs:"Login LBS", tagWeb:"Sitio web", tagFile:"Descarga",
+    ccvT:"Lo que dice el Career Centre", numT:"Internships en Tech de LBS, 2022–2025", numS:"Conteos de los internship directories de MBA del Career Centre. Solo conteos: sin nombres.", numSub:"Por subsector de Tech", numEmp:"Empresas con dos o más interns de MBA de LBS", numUk:"en UK", numTot:"Total Tech", numAll:"Todos los internships", dlB:"Descargar",
+    dlSheet:"Tu archivo", dlNo:"Las descargas no están disponibles aquí: copia el texto.",
+    askAgain:"¿No era lo que buscabas?", askClaude:"Preguntar a Claude", thinking:"Pensando…", noClaude:"Claude no está disponible en esta vista. Prueba las preguntas sugeridas.",
+    crmT:"Mi CRM", crmS:"Privado: solo tú ves tus contactos.", signIn:"Inicia sesión en claude.ai para tener tu propio CRM.", loading:"Cargando tus contactos…",
+    today:"Hoy y esta semana", none:"Nada pendiente en los próximos 7 días.", add:"+ Contacto", importB:"Importar", weekly:"Weekly update", board:"Pipeline",
+    empty:"Agrega tu primer contacto o importa una lista.", name:"Nombre", company:"Empresa", role:"Cargo", stage:"Etapa", next:"Próximo paso", due:"Fecha", email:"Email", li:"URL de LinkedIn (https://…)", notes:"Notas", save:"Guardar", close:"Cerrar", del:"Eliminar", sure:"Toca otra vez para eliminar", history:"Historial",
+    impT:"Importar contactos", impS:"Pega un contacto por línea: Nombre, Empresa, Cargo, Etapa. Sirven comas o tabs; Cargo y Etapa son opcionales.", impB:"Importar", copy:"Copiar", copied:"Copiado", sel:"Seleccionado: presiona Ctrl+C",
+    ty:{people:"Personas y alumni", jobs:"Ofertas y fechas", practice:"Práctica de tests y entrevistas", insight:"Info de la empresa"}, legend:"Cada fuente te da distintos tipos de información:", bestFor:"Ideal para", tapHint:"Toca una fuente: qué es, cómo entrar, qué usar para Tech y sus documentos.",
+    greet:"¡Hola! Soy tu asistente de recruiting. Pregúntame quién de LBS trabajó o hizo internship en una empresa de Tech, cómo practicar los tests online o cuándo contrata una empresa.", barPh:"Pregúntame sobre recruiting en Tech…",
+    navHome:"Inicio", navSec:"Sectores de Tech", navSrc:"Dónde encontrar información", navNet:"Red de alumnos LBS", navCo:"Guías por empresa", navMat:"Material clave", ch3:"Capítulo 3",
+    netT:"Red de alumnos LBS", netS:"Quién de LBS hizo internship dónde, según los internship directories del Career Centre (veranos 2022–2025). Filtra por sector y escribe a quienes estén más cerca de tu objetivo.", netNote:"Compartido por el Career Centre para el networking de estudiantes de LBS. No lo compartas fuera de LBS.", fSector:"Sector", fCohort:"Promoción", fProg:"Programa", fQ:"Buscar nombre o empresa", all:"Todos", nRes:"internships", nCos:"empresas", nTop:"Empresas más frecuentes", thName:"Nombre", thEmail:"Email", thCo:"Empresa", thArea:"Área", thCountry:"País", thSummer:"Verano", more:"Ver más", none2:"Nadie coincide con estos filtros.", noNet:"Los datos del directorio no están cargados en esta copia.",
+    matT:"Material clave", matS:"Plantillas y guías del Career Centre para CV, cover letters, outreach y entrevistas, más nuestras plantillas de outreach. Descárgalas aquí.", matDl:"Descargar", matSrc:"Fuente", plansT:"Planes y precios",
+    addT:"Add-ons", addS:"Esta guía es compartida. Para agregar industrias, personas o funciones, copia un prompt en tu propio chat de Claude y completa los [CORCHETES]. Empieza por \"Make your own copy\"."}
+};
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const https = u => /^https:\/\//i.test(u || "") ? u : "";
+const strip = h => String(h || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ");
+const byKey = k => CO.find(c => c.key === k);
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const today = () => iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+const dayDiff = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+const fmt = s => s ? new Date(s + "T12:00:00").toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {weekday:"short", day:"numeric", month:"short"}).replace(",", "") : "";
+const gf = h => D.gf.base + h;
+
+/* ---------------- views ---------------- */
+function home(){
+  return `<h1>${t("hi")}</h1><p class="lede">${t("hiSub")}</p>
+  <form class="ask" id="homeask"><input id="hq" placeholder="${esc(t("ph"))}" aria-label="${esc(t("ask"))}"><button class="btn pri">${t("ask")}</button></form>
+  <div>${D.chips[lang].map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+  <div class="chapters">
+    <a class="chap" href="#assistant"><span class="n">${t("ch1")}</span><b>${t("ch1t")}</b><span class="small">${t("ch1s")}</span><span class="go">${t("open")} →</span></a>
+    <a class="chap" href="#crm"><span class="n">${t("ch2")}</span><b>${t("ch2t")}</b><span class="small">${t("ch2s")}</span><span class="go" id="crmhint">${t("open")} →</span></a>
+    <a class="chap" href="#materials"><span class="n">${t("ch3")}</span><b>${t("navMat")}</b><span class="small">${lang === "es" ? "CV, cover letters, outreach y entrevistas" : "CVs, cover letters, outreach and interviews"}</span><span class="go">${t("open")} →</span></a>
+  </div>
+  <a class="rowlink" href="#add-ons" style="margin-top:1rem"><span><b style="font-weight:600">${t("addons")}</b> <span class="small">· ${t("addonsS")}</span></span><span>→</span></a>
+  <p class="soon">${t("soon")}</p>`;
+}
+
+const THINKER = `<svg class="thinker" viewBox="0 0 160 172" role="img" aria-label="LBS student thinking"><circle class="bub" cx="94" cy="54" r="3.2"/><circle class="bub" cx="104" cy="42" r="5"/><ellipse class="bub" cx="128" cy="22" rx="24" ry="20"/><text class="q" x="128" y="33" text-anchor="middle">?</text><path class="jumper" d="M28 172c0-40 17-64 44-64s44 24 44 64z"/><path d="M60 108l12 13 12-13" fill="none" stroke="#0b1f3d" stroke-width="3"/><text x="58" y="150" text-anchor="middle" fill="#fff" style="font:700 13px var(--font);letter-spacing:.06em">LBS</text><rect x="45" y="155" width="26" height="2.4" fill="#c8102e"/><rect class="skin" x="65" y="90" width="14" height="18" rx="4"/><circle class="skin" cx="72" cy="74" r="20"/><path class="hair" d="M52 73c-2-17 9-26 21-26s22 8 20 25c-3-8-9-13-20-13s-18 5-21 14z"/><circle class="ink" cx="66" cy="74" r="1.8"/><circle class="ink" cx="79" cy="73" r="1.8"/><path d="M64 68l5-1M76 66l5 1" stroke="#3b2a1d" stroke-width="1.6" stroke-linecap="round"/><path d="M68 85q4-1.5 8 0" fill="none" stroke="#2a251d" stroke-width="1.6" stroke-linecap="round"/><path d="M104 168L88 106" stroke="#14325f" stroke-width="15" stroke-linecap="round"/><circle class="skin" cx="84" cy="96" r="8"/></svg>`;
+const PERSON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21.5c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg>';
+function assistant(){
+  const sub = (href, title, txt) => `<a href="${href}"><b style="font-weight:600">${title}</b><span>${txt}</span></a>`;
+  return `<a class="back" href="#home">${t("back")}</a>
+  <p class="small" style="margin:0">${t("ch1")}</p><h1>${t("ch1t")}</h1>
+  <div class="phase"><b style="font-weight:600">${t("ch1s")}.</b> ${t("phase")}</div>
+  <h2 id="srcmap">${t("srcT")}</h2><p class="small" style="margin:0">${t("srcS")}</p>
+  ${sourcesBlock()}
+  <h2 style="margin-top:2.4rem">${lang === "es" ? "Subcapítulos" : "Sub-chapters"}</h2>
+  <div class="nav3">${sub("#sectors", t("navSec"), t("sectorsS"))}${sub("#network", t("navNet"), lang === "es" ? "Quién de LBS hizo internship en cada empresa, con su correo." : "Who from LBS interned at each company, with their email.")}${sub("#companies", t("navCo"), t("compS"))}</div>`;
+}
+function sectorsView(){
+  return `<a class="back" href="#assistant">${t("backA")}</a>
+  <p class="small" style="margin:0">${t("ch1")} · ${t("ch1t")}</p><h1>${t("sectors")}</h1><p class="lede">${t("sectorsS")}</p>
+  <div class="sectors">${SECTORS.map(s => `<div class="sector s-${s.id}" role="button" tabindex="0" data-sector="${s.id}" aria-expanded="${ui.sector === s.id}"><h3>${esc(s.name)}</h3><span class="sub">${esc(s.short)}</span>
+    ${ui.sector === s.id ? `<div class="sdetail"><p>${esc(s.desc)}</p><p class="small">${esc(s.roles)}</p>${ccvBlock(s.id)}<div class="cos">${s.companies.map(c => companyRow(c)).join("")}</div></div>` : ""}</div>`).join("")}</div>
+  <div class="nav3">${[["#network", t("navNet")], ["#companies", t("navCo")]].map(([h, l]) => `<a href="${h}"><b style="font-weight:600">${l} →</b></a>`).join("")}</div>`;
+}
+function companyRow(c){
+  const open = ui.co === c.name;
+  const g = c.key ? byKey(c.key) : null;
+  return `<div class="co"><button data-co="${esc(c.name)}" aria-expanded="${open}"><b style="font-weight:500">${esc(c.name)}</b><span>${g ? t("inGuide") : t("example")} ${open ? "−" : "+"}</span></button>
+    ${open ? `<div class="cbody"><p style="margin:.1rem 0 .4rem">${esc(g && g.profile ? g.profile.about : c.what)}</p>
+      ${g ? `<p class="small" style="margin:.2rem 0">${esc(strip(g.cmp))}</p><a href="#co-${g.key}">${t("full")} →</a>` : `<p class="small" style="margin:.2rem 0">${t("notChecked")}</p>`}</div>` : ""}</div>`;
+}
+
+function sourcesBlock(){
+  const TY = t("ty");
+  const tys = s => `<span class="types">${s.types.map(k => `<span class="ty t-${k}">${esc(TY[k])}</span>`).join("")}</span>`;
+  const nl = s => (s.resources || []).filter(r => r.kind !== "file" && https(r.url)).slice(0, 2);
+  const node = s => `<div class="node${ui.src === s.id ? " on" : ""}"><button class="nb" data-src="${s.id}" aria-pressed="${ui.src === s.id}"><b style="font-weight:600">${esc(s.name)}</b><small>${esc(s.short)}</small>${tys(s)}</button>${nl(s).length ? `<div class="nlinks">${nl(s).map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc(r.label)}">${esc(r.label)} ↗</a>`).join("")}</div>` : ""}</div>`;
+  const sel = SOURCES.find(s => s.id === ui.src);
+  return `<p class="small" style="margin:.8rem 0 0">${t("legend")}</p><div class="legend">${Object.keys(TY).map(k => `<span class="ty t-${k}">${esc(TY[k])}</span>`).join("")}</div>
+  <div class="map" id="map"><svg class="wires" aria-hidden="true"></svg>
+    <div class="grp l"><span class="gt"><i></i>${t("lbs")}</span>${SOURCES.filter(s => s.group === "lbs").map(node).join("")}</div>
+    <div class="hub">${THINKER}<span class="hl">${t("hubT")}<small>${t("hubS")}</small></span></div>
+    <div class="grp r"><span class="gt"><i></i>${t("ext")}</span>${SOURCES.filter(s => s.group === "ext").map(node).join("")}</div>
+  </div>
+  <p class="small" style="margin:.8rem 0 0">${t("tapHint")}</p>
+  ${sel ? srcCard(sel) : ""}`;
+}
+function srcCard(sel){
+  const tag = k => `<span class="tag ${k}">${t(k === "lbs" ? "tagLbs" : k === "file" ? "tagFile" : "tagWeb")}</span>`;
+  const res = (sel.resources || []).map(r => r.kind === "file"
+    ? `<li><button class="linkish" data-dl="${esc(r.url)}">${esc(r.label)}</button>${tag("file")}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</li>`
+    : https(r.url) ? `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)} ↗</a>${tag(r.kind)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ""}</li>` : "").join("");
+  return `<div class="card srcd" style="--wire:${sel.group === "lbs" ? "var(--accent)" : "#a8834f"}"><h3>${esc(sel.name)}</h3>${srcTypes(sel)}
+    <div class="best"><b style="font-weight:600">${t("bestFor")}:</b> ${esc(sel.best)}</div>
+    ${sel.what ? `<h4>${t("whatT")}</h4><p class="what">${esc(sel.what)}</p>` : ""}
+    ${(sel.steps || []).length ? `<h4>${t("stepsT")}</h4><ol>${sel.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${(sel.tech || []).length ? `<h4>${t("techT")}</h4><ul>${sel.tech.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${(sel.plans || []).length ? `<h4>${t("plansT")}</h4><table class="plans"><tbody>${sel.plans.map(p => `<tr><th>${esc(p.name)}</th><td><b style="font-weight:600">${esc(p.price)}</b><br><span class="small">${esc(p.what)}</span></td></tr>`).join("")}</tbody></table>${sel.plansSrc ? `<p class="small" style="margin:.2rem 0 .6rem">${t("matSrc")}: ${https(sel.plansSrc.url) ? `<a href="${esc(sel.plansSrc.url)}" target="_blank" rel="noopener">${esc(sel.plansSrc.label)}</a>` : esc(sel.plansSrc.label)} · ${esc(sel.plansSrc.checked)}</p>` : ""}` : ""}
+    ${res ? `<h4>${t("resT")}</h4><ul class="res">${res}</ul>` : ""}
+    <p class="small" style="margin:.6rem 0 0">${lang === "es" ? "Revisado el" : "Checked on"} ${esc(sel.checked || "")}.</p></div>`;
+}
+function srcTypes(s){ const TY = t("ty"); return `<span class="types">${s.types.map(k => `<span class="ty t-${k}">${esc(TY[k])}</span>`).join("")}</span>`; }
+function ccvBlock(id){
+  const v = D.ccView && D.ccView[id]; if (!v) return "";
+  return `<div class="ccv"><b>${t("ccvT")}</b> · ${esc(v.guide)} (${esc(v.adviser)})<br>${esc(v.text)}</div>`;
+}
+function numbersBlock(){
+  const st = D.techStats; if (!st) return "";
+  const cs = st.cohorts, subs = {};
+  cs.forEach((c, i) => c.subsectors.forEach(([k, n]) => { const key = k === "CleanTech" ? "ClimateTech" : k; (subs[key] = subs[key] || cs.map(() => 0))[i] += n; }));
+  const rows = Object.entries(subs).sort((a, b) => b[1].reduce((x, y) => x + y) - a[1].reduce((x, y) => x + y));
+  const short = c => c.cohort.replace(/^(MBA\d+) \((.*)\)$/, "$2");
+  const emps = st.employersWith2plus.slice(0, 24), max = emps[0] ? emps[0].total : 1;
+  return `<h2 id="numbers" style="margin-top:2.2rem">${t("numT")}</h2><p class="small" style="margin:0">${t("numS")}</p>
+  <div class="card" style="margin-top:.8rem;overflow-x:auto"><h3>${t("numSub")}</h3>
+  <table class="nums"><thead><tr><th></th>${cs.map(c => `<th>${esc(short(c))}</th>`).join("")}</tr></thead><tbody>
+  ${rows.map(([k, v]) => `<tr><td>${esc(k)}</td>${v.map(n => `<td>${n || "–"}</td>`).join("")}</tr>`).join("")}
+  <tr class="tot"><td>${t("numTot")}</td>${cs.map(c => `<td>${c.tech}</td>`).join("")}</tr>
+  <tr><td class="small">${t("numUk")}</td>${cs.map(c => `<td class="small">${c.techUK}</td>`).join("")}</tr>
+  <tr><td class="small">${t("numAll")}</td>${cs.map(c => `<td class="small">${c.internships}</td>`).join("")}</tr></tbody></table></div>
+  <div class="card" style="margin-top:.8rem"><div class="bar"><h3>${t("numEmp")}</h3><button class="btn" data-dl="tech-internships">${t("dlB")} CSV</button></div>
+  <ul class="emps">${emps.map(e => `<li><span>${esc(e.name)} <small>· ${esc(e.sub)}</small></span><b style="font-weight:600">${e.total}</b><span class="bar" style="width:${Math.max(4, Math.round(100 * e.total / max))}%"></span></li>`).join("")}</ul>
+  <p class="small" style="margin:.7rem 0 0">${esc(st.source)}. ${lang === "es" ? "Cada fila del directorio es un internship; un estudiante puede tener más de uno." : "Each directory row is one internship; a student can have more than one."}</p></div>`;
+}
+function drawWires(){
+  const map = document.getElementById("map"); if (!map) return;
+  const svg = map.querySelector(".wires");
+  if (innerWidth <= 640) { svg.innerHTML = ""; return; }
+  const m = map.getBoundingClientRect(), hub = map.querySelector(".hub .thinker").getBoundingClientRect();
+  const hy = hub.top - m.top + hub.height * .62;
+  svg.innerHTML = [...map.querySelectorAll(".node")].map(n => {
+    const r = n.getBoundingClientRect(), left = !!n.closest(".grp.l");
+    const x1 = left ? r.right - m.left : r.left - m.left, y1 = r.top - m.top + r.height / 2;
+    const x2 = left ? hub.left - m.left : hub.right - m.left, mx = (x1 + x2) / 2;
+    const on = n.classList.contains("on");
+    return `<path d="M${x1},${y1} C${mx},${y1} ${mx},${hy} ${x2},${hy}" style="stroke:${left ? "var(--accent)" : "#a8834f"};stroke-width:${on ? 2.5 : 1.5};stroke-opacity:${on ? 1 : .5}"/>`;
+  }).join("");
+}
+function guidesList(){
+  return SECTORS.filter(s => s.companies.some(c => c.key)).map(s => `<p class="small" style="margin:1.2rem 0 0;text-transform:uppercase;letter-spacing:.05em;font-size:.75rem">${esc(s.name)}</p>${s.companies.filter(c => c.key).map(c => { const g = byKey(c.key); return `<a class="rowlink" href="#co-${g.key}"><span><b style="font-weight:600">${esc(g.name)}</b><br><span class="small">${esc(g.profile ? g.profile.about : "")}</span></span><span>→</span></a>`; }).join("")}`).join("");
+}
+function companies(){
+  return `<a class="back" href="#assistant">${t("backA")}</a><p class="small" style="margin:0">${t("ch1")} · ${t("ch1t")}</p><h1>${t("compT")}</h1><p class="lede">${t("compS")}</p>${guidesList()}`;
+}
+
+function company(k){
+  const c = byKey(k); if (!c) return home();
+  const li = a => a.length ? `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  return `<a class="back" href="#companies">← ${t("compT")}</a><h1>${esc(c.name)}</h1><p class="lede">${esc(c.profile ? c.profile.about : "")}</p>
+  <div class="facts">${c.iq && c.iq.hires ? `<div class="fact"><b>${esc(c.iq.hires)}</b>LBS MBA hires, 5 yrs</div>` : ""}${c.counts && c.counts.li ? `<div class="fact"><b>${esc(c.counts.li)}</b>LBS alumni on LinkedIn</div>` : ""}${c.counts && c.counts.my && c.counts.my !== "—" ? `<div class="fact"><b>${esc(c.counts.my)}</b>members on myLBS</div>` : ""}${c.next ? `<div class="fact"><b>${esc(c.next.label)}</b>${esc(c.next.text)}</div>` : ""}</div>
+  <div class="card sec"><h3>When it hires</h3>${c.timing}${li(c.pattern)}</div>
+  <div class="card sec"><h3>The process</h3>${li(c.process)}</div>
+  <div class="card sec"><h3>Practice questions</h3><ol>${c.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ol><p class="small">Written for practice from the company's public values and interview guides, not a record of real interviews.</p></div>
+  <div class="card sec"><h3>How to prepare</h3>${li(c.prep)}<div>${c.profile && https(c.profile.guide) ? `<a class="chip" href="${esc(c.profile.guide)}" target="_blank" rel="noopener">GraduatesFirst guide ↗</a>` : ""}${c.practice.map(p => `<a class="chip" href="${esc(gf(p.hash))}" target="_blank" rel="noopener">Practise: ${esc(p.label)} ↗</a>`).join("")}</div>${c.practice.length ? `<p class="small">GraduatesFirst links need your LBS login.</p>` : ""}</div>
+  <div class="sec"><h3 style="margin-bottom:.5rem">LBS people at ${esc(c.name)} (current and former)</h3><p class="small">${esc(c.tip)}</p>${c.people.length ? "" : `<p class="small">Search myLBS (Experience → Organisations → ${esc(c.name)}) and LinkedIn (company → People → London Business School).</p>`}<div class="people">${c.people.map(p => `<div class="person"><b>${esc(p.name)}</b><br><span class="small">${esc(p.programme)}${p.location ? " · " + esc(p.location) : ""}</span><br>${esc(p.role)}<br><a href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(p.name + " " + c.name)}" target="_blank" rel="noopener">LinkedIn ↗</a> ${addBtn({name: p.name, company: c.name, role: String(p.role || "").split(" · ")[0], notes: (p.programme || "") + " · from the " + c.name + " guide"})}</div>`).join("")}</div>
+  ${c.people.length ? `<p class="small">Public professional details from myLBS and LinkedIn. Data checked on ${esc(c.checked)}.</p>` : ""}</div>
+  ${(c.sources || []).length ? `<div class="sec"><h3 style="margin-bottom:.3rem">Sources</h3><ul style="margin:.2rem 0;padding-left:1.1rem">${c.sources.filter(x => https(x.url)).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)} ↗</a></li>`).join("")}</ul><p class="small">Public sources read on ${esc(c.checked)}.${c.lbsChecked === false ? " LBS sources (12twenty, myLBS, LinkedIn) not checked yet." : ` LBS sources (12twenty, myLBS, LinkedIn) read on ${esc(c.checked)}; anything missing above wasn't found there.`}</p></div>` : ""}`;
+}
+
+/* ---------------- ask ---------------- */
+const thread = [];
+function askView(){
+  return `<a class="back" href="#assistant">${t("backA")}</a><h1>${t("askT")}</h1>
+  <div class="botrow"><span class="av">${PERSON}</span><div class="msg bot">${t("greet")}</div></div>
+  <div style="margin:.6rem 0 0 2.6rem">${D.chips[lang].map(q => `<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+  <div class="thread" id="thread">${thread.map(m => m.me ? `<div class="msg me">${esc(m.text)}</div>` : `<div class="botrow"><span class="av">${PERSON}</span><div class="msg bot">${m.html}</div></div>`).join("")}</div>`;
+}
+const ES_HINT = /[¿¡ñáéíóú]|\b(qué|quién|quienes|cómo|cuándo|dónde|empresa|alumnos|practicar|hizo|hicieron|proceso|etapas|pasos)\b/i;
+/* What each practice page is for (test types as described in the Career Centre's online tests handout) */
+const PAGE_WHY = {
+  "#home/assessment/1": ["Timed numerical reasoning: charts, tables, percentages and ratios.", "Razonamiento numérico con tiempo: gráficos, tablas, porcentajes y ratios."],
+  "#home/assessment/2": ["Verbal reasoning: read a short text and say if each statement is true, false or can't tell.", "Razonamiento verbal: lees un texto corto y dices si cada frase es verdadera, falsa o no se puede saber."],
+  "#home/assessment/3": ["Logical reasoning: find the rule in a sequence of shapes.", "Razonamiento lógico: encontrar la regla en una secuencia de figuras."],
+  "#home/assessment/4": ["Personality / work-style questionnaire: no right answers; practise answering consistently.", "Cuestionario de personalidad o estilo de trabajo: no hay respuestas correctas; practica responder de forma consistente."],
+  "#home/assessment/5": ["Question Identifier: helps you work out which test type a question belongs to.", "Question Identifier: te ayuda a saber a qué tipo de test pertenece una pregunta."],
+  "#home/assessment/6": ["Situational judgement: pick the best and worst action in work scenarios.", "Juicio situacional: eliges la mejor y la peor acción en situaciones de trabajo."],
+  "#home/assessment/8": ["Video interview practice: record answers to timed questions.", "Práctica de entrevista en video: grabas respuestas a preguntas con tiempo."],
+  "#home/assessment/22": ["Coding tests practice.", "Práctica de tests de programación."],
+  "#home/mypractice": ["Your selected assessment packages in one place.", "Tus paquetes de práctica elegidos, en un solo lugar."],
+  "#home/youtubevideos": ["Short videos on applications, CVs, interviews and assessment centres.", "Videos cortos sobre postulaciones, CV, entrevistas y assessment centres."],
+};
+function pageWhy(hash, es){ const w = PAGE_WHY[hash]; return w ? w[es ? 1 : 0] : ""; }
+function pagesList(c, es){
+  const items = [];
+  if (c.profile && https(c.profile.guide)) items.push(`<li><a href="${esc(c.profile.guide)}" target="_blank" rel="noopener">GraduatesFirst · ${esc(c.name)} ↗</a> · ${es ? "su página sobre los tests de " + esc(c.name) + ": qué tests usa y cómo son." : "its page on " + esc(c.name) + "'s tests: which tests it uses and what they look like."}</li>`);
+  (c.practice.length ? c.practice : D.gf.general.slice(0, 2)).forEach(p => { const w = pageWhy(p.hash, es) || p.why || ""; items.push(`<li><a href="${esc(gf(p.hash))}" target="_blank" rel="noopener">${es ? "Practicar" : "Practise"}: ${esc(p.label)} ↗</a>${w ? " · " + esc(w) : ""}</li>`); });
+  items.push(`<li><a href="#co-${c.key}">${es ? "Guía de " + esc(c.name) + " en esta app" : esc(c.name) + " guide in this app"} →</a> · ${es ? "proceso, fechas, gente de LBS y preguntas de práctica." : "process, timing, LBS people and practice questions."}</li>`);
+  items.push(`<li><a href="https://lbs.12twenty.com" target="_blank" rel="noopener">Career Portal Plus (12twenty) ↗</a> · ${es ? "ofertas abiertas, fechas límite y eventos de la empresa en LBS." : "open roles, deadlines and the company's events at LBS."}</li>`);
+  return `<p><b>${es ? "Páginas a usar y para qué sirve cada una" : "Pages to use and what each one is for"}</b></p><ul>${items.join("")}</ul>${c.practice.length ? `<p class="small">${es ? "Los links de GraduatesFirst piden tu login de LBS." : "GraduatesFirst links need your LBS login."}</p>` : ""}`;
+}
+function findCompanies(q){ const s = q.toLowerCase(); return CO.filter(c => s.includes(c.name.toLowerCase()) || (c.key === "tiktok" && s.includes("bytedance"))); }
+function localAnswer(q){
+  const es = ES_HINT.test(q), s = q.toLowerCase(), cs = findCompanies(q);
+  const wantPeople = /intern|alum|student|people|who|quién|quien|gente|persona|estudiante/.test(s);
+  const wantPractice = /practi|test|assess|online|oa\b|graduatesfirst|prepar|interview|entrevista/.test(s);
+  const wantWhen = /when|open|deadline|cuándo|cuando|abre|fecha|timeline/.test(s);
+  const wantProcess = /process|proceso|stage|etapa|step|paso|selection|selecci|recruit|hire|contrat/.test(s);
+  if (!cs.length) {
+    if (wantPeople && /tech|tecnolog/.test(s)) {
+      const interns = CO.flatMap(c => c.people.filter(p => /intern/i.test(p.role) || /MBA2026|MBA2027/.test(p.programme)).map(p => ({p, c})));
+      return `<p>${es ? "Alumnos de LBS con experiencia reciente (internship o segundo año) en empresas de Tech de esta guía:" : "LBS students with recent experience (internship or second-years) at Tech companies in this guide:"}</p><ul>${interns.map(x => `<li><b>${esc(x.p.name)}</b> (${esc(x.p.programme)}): ${esc(x.p.role)} · <a href="#co-${x.c.key}">${esc(x.c.name)}</a></li>`).join("")}</ul>`;
+    }
+    if (wantPractice) return `<p>${es ? "Práctica en GraduatesFirst (login de LBS):" : "Practice on GraduatesFirst (LBS login):"}</p><ul>${D.gf.general.map(g => `<li><a href="${esc(gf(g.hash))}" target="_blank" rel="noopener">${esc(g.label)} ↗</a> · ${esc(pageWhy(g.hash, es) || g.why)}</li>`).join("")}</ul>`;
+    return "";
+  }
+  return cs.map(c => {
+    const parts = [];
+    if (wantProcess) parts.push(`<p><b>${es ? "Proceso de" : "Process at"} ${esc(c.name)}</b></p><ul>${c.process.map(x => `<li>${x}</li>`).join("")}</ul>${(c.processSrc || []).length ? `<p class="small">${es ? "Fuente" : "Source"}: ${c.processSrc.map(esc).join(" · ")}</p>` : ""}`);
+    if (wantPeople || (!wantPractice && !wantWhen && !wantProcess)) {
+      const ps = c.people.slice().sort((a, b) => (/intern|MBA2026|MBA2027/i.test(b.role + b.programme)) - (/intern|MBA2026|MBA2027/i.test(a.role + a.programme))).slice(0, 6);
+      parts.push(ps.length ? `<p><b>${es ? "Gente de LBS que trabaja o trabajó en" : "LBS people at"} ${esc(c.name)}${es ? "" : " (current and former)"}</b></p><ul>${ps.map(p => `<li>${esc(p.name)} (${esc(p.programme)}): ${esc(p.role)}</li>`).join("")}</ul>` : `<p><b>${esc(c.name)}</b>: ${es ? "aún no hay gente de LBS registrada. Búscala en myLBS y LinkedIn." : "no LBS people recorded yet. Search myLBS and LinkedIn."}</p><p>${esc(c.cmp)}</p>`);
+    }
+    if (wantPractice || wantProcess) parts.push(pagesList(c, es));
+    if (wantWhen) parts.push(`<p><b>${es ? "Cuándo contrata" : "When it hires"}</b></p>${c.timing}`);
+    return parts.join("") + `<p><a href="#co-${c.key}">${t("full")} →</a></p>`;
+  }).join("");
+}
+function compactContext(){
+  return JSON.stringify(CO.map(c => ({company: c.name, sector: c.cat, about: c.profile && c.profile.about, lbsHires5y: c.iq && c.iq.hires, timing: strip(c.timing), pattern: c.pattern.map(strip), process: c.process.map(strip),
+    practicePages: [c.profile && c.profile.guide ? {page: "GraduatesFirst page on " + c.name + "'s tests", url: c.profile.guide} : null, ...c.practice.map(p => ({page: "GraduatesFirst practice: " + p.label, url: gf(p.hash), whatFor: pageWhy(p.hash, false)}))].filter(Boolean), people: c.people.map(p => `${p.name} (${p.programme}): ${p.role}`), lbsDataChecked: c.lbsChecked !== false, sources: (c.sources || []).map(x => x.label)})).concat(
+    [{sources: SOURCES.map(s => ({name: s.name, what: s.get}))}, {graduatesFirst: D.gf.general.map(g => ({label: g.label, url: gf(g.hash)}))}]));
+}
+let sampleNs = undefined;
+async function askClaude(q, holder){
+  if (sampleNs === undefined) sampleNs = window.claude && claude.use ? await claude.use("sample").catch(() => null) : null;
+  if (!sampleNs) { holder.innerHTML = `<p>${t("noClaude")}</p>`; return; }
+  holder.innerHTML = `<p class="small">${t("thinking")}</p>`;
+  const prompt = `You help LBS MBA students with Tech internship recruiting in London. Answer ONLY from the data below; if the data doesn't contain the answer, say so and suggest which source to check (Career Centre, 12twenty/Career Portal Plus, GraduatesFirst, myLBS, LinkedIn). Reply in the same language as the question (English or Spanish). Plain text, short paragraphs or "- " bullets, under 180 words. Mention people only by name, programme and role. Whenever you mention a page or link, say in a few words what it is for (use the "whatFor" and "what" fields). Don't give personal opinions about which company to choose.\n\nDATA:\n${compactContext()}\n\nQUESTION: ${q}`;
+  try {
+    const r = await sampleNs(prompt, {modelTier: "quick", onText: u => { holder.textContent = u.text; }});
+    holder.textContent = r.text;
+    holder.insertAdjacentHTML("beforeend", `<div class="src">Claude · ${lang === "es" ? "basado en los datos de esta guía" : "based on this guide's data"}</div>`);
+  } catch (e) { holder.innerHTML = `<p>${e && e.code === "rate_limited" ? (lang === "es" ? "Demasiadas preguntas seguidas. Espera un momento." : "Too many questions in a row. Wait a moment.") : t("noClaude")}</p>`; }
+}
+function runAsk(q){
+  q = q.trim(); if (!q) return;
+  thread.push({me: true, text: q});
+  const local = localAnswer(q);
+  const id = "a" + thread.length;
+  thread.push({html: (local || "") + `<div id="${id}"></div>` + (local ? `<p class="small" style="margin-top:.6rem">${t("askAgain")} <button class="chip" data-claude="${esc(q)}" data-into="${id}">${t("askClaude")} ↗</button></p>` : "")});
+  if (location.hash !== "#ask") location.hash = "#ask"; else route();
+  setTimeout(() => { const ms = document.querySelectorAll(".msg.me"); if (ms.length) ms[ms.length - 1].scrollIntoView({behavior: "smooth", block: "start"}); }, 80);
+  if (!local) setTimeout(() => { const h = document.getElementById(id); if (h) askClaude(q, h).then(() => { const m = thread.find(x => x.html && x.html.includes(`id="${id}"`)); if (m) m.html = m.html.replace(`<div id="${id}"></div>`, `<div id="${id}">${h.innerHTML}</div>`); }); }, 50);
+}
+
+/* ---------------- CRM (per person, db) ---------------- */
+const crm = {state: "idle", uid: null, db: null, col: null, rows: [], unsub: null, open: null, sheet: null};
+async function crmInit(){
+  if (crm.state !== "idle") return;
+  crm.state = "loading"; route();
+  const timer = setTimeout(() => { if (crm.state === "loading") { crm.state = "nodb"; route(); } }, 10000);
+  try {
+    if (!(window.claude && claude.use)) throw 0;
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid) throw 0;
+    crm.db = db; crm.uid = uid; crm.col = db.collection("data/users/" + uid);
+    crm.unsub = crm.col.onSnapshot(snap => {
+      clearTimeout(timer);
+      crm.rows = snap.docs.filter(d => d.id.startsWith("c_")).map(d => ({id: d.id, ...d.data()})); const pd = snap.docs.find(d => d.id === "profile"); crm.profile = pd ? pd.data() : null;
+      crm.state = "ready"; if (["#crm", "#weekly"].includes(location.hash)) renderCrmOnly();
+    }, () => { clearTimeout(timer); crm.state = "nodb"; route(); });
+  } catch (e) { clearTimeout(timer); crm.state = "nodb"; route(); }
+}
+async function putContact(c){ const {id, ...data} = c; try { await crm.col.doc(id).set(data); } catch (e) { toastMsg(lang === "es" ? "No se pudo guardar. Intenta de nuevo." : "Couldn't save. Try again."); } }
+function logIt(c, text){ c.log = (c.log || []).concat([{d: today(), t: text}]); }
+const L = (en, es) => lang === "es" ? es : en;
+/* Next step proposed when a contact enters a stage (decided with Mariano, 2 Dec 2026: 10 days for follow-ups) */
+const NEXT_RULES = {
+  "To contact": {days: 3, text: "Send first message"},
+  "Message sent": {days: 10, text: "Follow up if no reply"},
+  "Follow-up sent": {days: 10, text: "Close or try another channel"},
+  "Coffee chat booked": {chat: true, text: "Prepare coffee-chat questions"},
+  "Coffee chat done": {days: 1, text: "Send thank-you"},
+};
+const KEEP_IN_TOUCH = {days: 30, text: "Keep in touch"};
+const NET_STAGES = ["Message sent", "Follow-up sent", "Coffee chat booked", "Coffee chat done", "Referred"];
+function proposeNext(stage, chat){
+  const r = NEXT_RULES[stage]; if (!r) return null;
+  if (r.chat) return {next: r.text, due: chat ? addDays(chat, -1) : ""};
+  return {next: r.text, due: addDays(today(), r.days)};
+}
+function lastAct(c){ return ((c.log || []).slice(-1)[0] || {}).d || ""; }
+function pendingOf(rows){ return rows.filter(c => c.next && c.due && !c.nextDone && c.stage !== "Closed").sort((a, b) => a.due.localeCompare(b.due)); }
+function contactedIn(ym){ return crm.rows.filter(c => (c.log || []).some(l => l.d && l.d.startsWith(ym) && NET_STAGES.some(s => l.t === "Stage → " + s))).length; }
+function monthName(ym){ return new Date(ym + "-15T12:00:00").toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {month: "long"}); }
+function crmStats(){
+  const t0 = today(), ym = t0.slice(0, 7), d = new Date(t0 + "T12:00:00"); d.setMonth(d.getMonth() - 1);
+  const pym = iso(d).slice(0, 7), now = contactedIn(ym), prev = contactedIn(pym);
+  const hasPrev = crm.rows.some(c => (c.log || []).some(l => l.d && l.d < ym + "-01"));
+  const pend = pendingOf(crm.rows), wk = addDays(t0, 7);
+  const overdue = pend.filter(c => c.due < t0), soon = pend.filter(c => c.due >= t0 && c.due <= wk);
+  const quiet = crm.rows.filter(c => !["Closed", "Offer"].includes(c.stage || "To contact") && lastAct(c) && dayDiff(lastAct(c), t0) >= 14 && !(c.next && c.due && !c.nextDone && c.due <= wk));
+  const st = s => crm.rows.filter(c => (c.stage || "To contact") === s).length;
+  const chatsDone = crm.rows.filter(c => (c.log || []).some(l => l.t === "Stage → Coffee chat done") || c.stage === "Coffee chat done").length;
+  return {t0, ym, pym, now, prev, hasPrev, overdue, soon, quiet, st, chatsDone, booked: st("Coffee chat booked")};
+}
+function insightText(S){
+  const m = monthName(S.ym), pm = monthName(S.pym);
+  if (!crm.rows.length) return L("Add your first contacts to see how your networking is going.", "Agrega tus primeros contactos para ver cómo va tu networking.");
+  if (!S.hasPrev) return L(`You've contacted ${S.now} ${S.now === 1 ? "person" : "people"} in ${m}. Next month you'll see how it compares.`, `Has contactado a ${S.now} ${S.now === 1 ? "persona" : "personas"} en ${m}. El próximo mes verás cómo se compara.`);
+  const diff = S.now - S.prev;
+  if (diff > 0) return L(`Great: ${S.now} people contacted in ${m}, ${diff} more than in ${pm}.`, `Excelente: ${S.now} personas contactadas en ${m}, ${diff} más que en ${pm}.`);
+  if (diff === 0) return L(`${S.now} ${S.now === 1 ? "person" : "people"} contacted in ${m}, the same as in ${pm}.`, `${S.now} ${S.now === 1 ? "persona contactada" : "personas contactadas"} en ${m}, igual que en ${pm}.`);
+  return L(`${S.now} ${S.now === 1 ? "person" : "people"} contacted so far in ${m}, against ${S.prev} in ${pm}. ${S.overdue.length + S.soon.length ? "Clearing this week's follow-ups is the quickest way to catch up." : "A few first messages this week would get you back on pace."}`,
+    `${S.now} ${S.now === 1 ? "persona contactada" : "personas contactadas"} hasta ahora en ${m}, frente a ${S.prev} en ${pm}. ${S.overdue.length + S.soon.length ? "Ponerte al día con los follow-ups de esta semana es lo más rápido." : "Unos cuantos primeros mensajes esta semana te devuelven al ritmo."}`);
+}
+function whenLabel(due, t0){ const d = dayDiff(t0, due); return d < 0 ? L(`${-d}d late`, `${-d}d tarde`) : d === 0 ? L("Today", "Hoy") : d === 1 ? L("Tomorrow", "Mañana") : esc(fmt(due)); }
+function stepRow(c, t0){
+  const d = dayDiff(t0, c.due);
+  return `<li><input type="checkbox" data-done="${esc(c.id)}" aria-label="${L("Done", "Hecho")}"><div class="who" data-open="${esc(c.id)}"><span class="w1">${esc(c.next)}</span><span class="w2">${esc(c.name)}${c.company ? " · " + esc(c.company) : ""}</span></div><span class="when ${d < 0 ? "late" : d === 0 ? "due" : ""}">${whenLabel(c.due, t0)}</span><button class="icon" data-ics="${esc(c.id)}" title="${L("Add to calendar", "Agregar al calendario")}" aria-label="${L("Add to calendar", "Agregar al calendario")}">📅</button></li>`;
+}
+function crmHome(){
+  const S = crmStats(), t0 = S.t0;
+  const delta = S.hasPrev ? (S.now - S.prev > 0 ? `<span class="up">+${S.now - S.prev} ${L("vs", "vs")} ${esc(monthName(S.pym).slice(0, 3))}</span>` : `<span class="muted">${S.prev} ${L("in", "en")} ${esc(monthName(S.pym).slice(0, 3))}</span>`) : `<span class="muted">${L("first month", "primer mes")}</span>`;
+  const kpi = (label, val, sub, cls) => `<div class="kpi"><span class="kl">${label}</span><b class="${cls || ""}">${val}</b><span class="ks">${sub}</span></div>`;
+  const counts = STAGES.map(s => [s, S.st(s)]).filter(x => x[1]), max = Math.max(1, ...counts.map(x => x[1]));
+  const crit = S.overdue.concat(S.soon);
+  return `<div class="kpis">
+    ${kpi(L("Contacted in ", "Contactados en ") + esc(monthName(S.ym)), S.now, delta)}
+    ${kpi(L("Overdue", "Atrasados"), S.overdue.length, S.overdue.length ? L("follow-ups", "follow-ups") : L("all on time", "todo al día"), S.overdue.length ? "late" : "")}
+    ${kpi(L("Coffee chats", "Coffee chats"), S.chatsDone, `${S.booked} ${L("booked", "agendados")}`)}
+    ${kpi(L("Contacts", "Contactos"), crm.rows.length, `${S.st("To contact")} ${L("to contact", "por contactar")}`)}
+  </div>
+  <p class="insight">${esc(insightText(S))}</p>
+  <div class="card"><h3>${L("By stage", "Por etapa")}</h3>${counts.length ? `<div class="sbars">${counts.map(([s, n]) => `<span>${esc(s)}</span><div class="sb"><i style="width:${Math.round(n / max * 100)}%"></i></div><b>${n}</b>`).join("")}</div>` : `<p class="small">${t("empty")}</p>`}</div>
+  <div class="card"><div class="bar" style="margin:0"><h3 style="margin:0">${L("Critical this week", "Crítico esta semana")}</h3><a class="small" href="#weekly">${t("weekly")} →</a></div>
+    ${crit.length ? `<ul class="agenda">${crit.map(c => stepRow(c, t0)).join("")}</ul>` : `<p class="small">${crm.rows.length ? t("none") : t("empty")}</p>`}
+    ${S.quiet.length ? `<p class="small" style="margin:.8rem 0 .2rem">${L("No activity for 14+ days", "Sin actividad hace 14+ días")}</p><ul class="agenda">${S.quiet.slice(0, 6).map(c => `<li><span class="dot"></span><div class="who" data-open="${esc(c.id)}"><span class="w1">${esc(c.name)}${c.company ? " · " + esc(c.company) : ""}</span><span class="w2">${esc(c.stage || "To contact")} · ${L("last activity", "última actividad")} ${esc(fmt(lastAct(c)))}</span></div><span class="when">${dayDiff(lastAct(c), t0)}d</span></li>`).join("")}</ul>` : ""}
+  </div>`;
+}
+function crmBoard(){
+  const q = (crm.q || "").trim().toLowerCase();
+  const rows = crm.rows.filter(c => !q || `${c.name} ${c.company} ${c.role}`.toLowerCase().includes(q));
+  return `<div class="board">${STAGES.map(s => { const cs = rows.filter(c => (c.stage || "To contact") === s).sort((a, b) => (a.name || "").localeCompare(b.name || "")); if (q && !cs.length) return ""; return `<div class="col" data-stage="${esc(s)}"><h4>${esc(s)} <span>${cs.length}</span></h4>${cs.map(c => `<div class="ccard" draggable="true" data-open="${esc(c.id)}" data-id="${esc(c.id)}"><b>${esc(c.name)}</b><small>${esc(c.company)}${c.role ? " · " + esc(c.role) : ""}</small>${c.next && !c.nextDone ? `<small class="nx">${esc(c.next)}${c.due ? " · " + esc(fmt(c.due)) : ""}</small>` : ""}<select data-move="${esc(c.id)}" aria-label="${t("stage")}">${STAGES.map(x => `<option ${x === s ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div>`).join("")}</div>`; }).join("")}</div>`;
+}
+function crmView(){
+  let body;
+  if (crm.state === "nodb") body = `<div class="banner">${t("signIn")}</div>`;
+  else if (crm.state !== "ready") body = `<p class="small">${t("loading")}</p>`;
+  else body = crmHome() + `<p class="small" style="margin:.4rem 0 0"><a href="#outreach">${L("Outreach message examples", "Ejemplos de mensajes de outreach")} →</a> · <a href="#weekly">${t("weekly")} →</a></p>
+    <h2>${L("Contacts", "Contactos")}</h2>
+    <div class="bar"><input id="crmq" type="search" placeholder="${L("Search name or company", "Buscar nombre o empresa")}" value="${esc(crm.q || "")}" autocomplete="off" style="flex:1;min-width:10rem;max-width:20rem;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:.45rem .6rem;color:var(--fg)">
+    <span style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn" data-crm="csv">${L("Export CSV", "Exportar CSV")}</button><button class="btn" data-crm="import">${t("importB")}</button><button class="btn pri" data-crm="new">${t("add")}</button></span></div>
+    <div id="crmboard">${crmBoard()}</div>`;
+  return `<a class="back" href="#home">${t("back")}</a><p class="small" style="margin:0">${t("ch2")}</p><h1>${t("crmT")}</h1><p class="lede">${t("crmS")}</p>${body}<div id="sheet"></div>`;
+}
+function outreachParts(){
+  const parts = OUTREACH.trim().split(/\n(?=\d\) )/);
+  const intro = parts.shift(), last = parts.pop(), ai = last.indexOf("\nAvoid:");
+  parts.push(ai > 0 ? last.slice(0, ai).trim() : last);
+  return {intro, avoid: ai > 0 ? last.slice(ai + 1).trim() : "", items: parts.map(p => { const i = p.indexOf("\n"); return {title: p.slice(0, i).replace(/^\d\)\s*/, ""), body: p.slice(i + 1).trim()}; })};
+}
+function outreachView(){
+  const O = outreachParts();
+  const prep = O.intro.split("\n").filter(l => /^\d\. /.test(l)).map(l => l.replace(/^\d\.\s*/, ""));
+  const rel = O.intro.split("\n").filter(l => /^- /.test(l)).map(l => l.slice(2));
+  const pdf = "materials/lbs-sample-outreach-messages.pdf";
+  return `<a class="back" href="#crm">← ${t("ch2t")}</a><p class="small" style="margin:0">${t("ch2")} · ${t("ch2t")}</p><h1>${L("Outreach messages", "Mensajes de outreach")}</h1>
+  <p class="lede">${L("Examples to adapt: short, specific, one clear ask. To write one for a contact, open them in My CRM and use Messages: it fills in their name and company.", "Ejemplos para adaptar: cortos, específicos y con un solo pedido. Para escribirle a un contacto, ábrelo en Mi CRM y usa Mensajes: completa su nombre y empresa.")}</p>
+  <div class="card"><h3>${L("Before you write", "Antes de escribir")}</h3><ol>${prep.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+  <p class="small" style="margin:.6rem 0 .2rem">${L("How well do you know them?", "¿Qué tan bien lo conoces?")}</p><ul>${rel.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  ${O.items.map((it, i) => `<div class="card prompt"><div class="hd"><div><h3>${esc(it.title)}</h3>${/300 characters/.test(it.title) ? `<p class="small" style="margin:.2rem 0 0">${it.body.length} ${L("characters with the placeholders", "caracteres con los corchetes")}</p>` : ""}</div><button class="btn" data-copyout="${i}">${t("copy")}</button></div><pre>${esc(it.body)}</pre></div>`).join("")}
+  ${O.avoid ? `<p class="banner">${esc(O.avoid)}</p>` : ""}
+  <div class="card"><h3>${L("More examples from the Career Centre", "Más ejemplos del Career Centre")}</h3><p class="small">${L("Advice-request emails, a message after meeting someone, what not to write and LinkedIn request templates by relationship.", "Correos para pedir consejo, un mensaje después de conocer a alguien, qué no escribir y plantillas de LinkedIn según la relación.")}</p>
+  <div class="acts"><button class="btn pri" data-mat="${pdf}" data-name="lbs-sample-outreach-messages.pdf">${t("matDl")}</button> <a class="small" href="${pdf}" target="_blank" rel="noopener">${L("Open", "Abrir")} ↗</a> · <a class="small" href="#materials">${t("navMat")} →</a> · <button class="btn" data-dl="outreach-templates">${L("Download these as .txt", "Descargar estos en .txt")}</button></div></div>`;
+}
+function weeklyView(){
+  const head = `<a class="back" href="#crm">← ${t("ch2t")}</a><p class="small" style="margin:0">${t("ch2")} · ${t("ch2t")}</p><h1>${t("weekly")}</h1><p class="lede">${L("Your follow-ups for the next 7 days. Add them to your calendar so it reminds you on the day.", "Tus follow-ups de los próximos 7 días. Agrégalos a tu calendario para que te avise el día que toca.")}</p>`;
+  if (crm.state === "nodb") return head + `<div class="banner">${t("signIn")}</div>`;
+  if (crm.state !== "ready") return head + `<p class="small">${t("loading")}</p>`;
+  const t0 = today(), pend = pendingOf(crm.rows).filter(c => c.due <= addDays(t0, 6));
+  const groups = [[L("Overdue", "Atrasados"), pend.filter(c => c.due < t0)]];
+  for (let i = 0; i < 7; i++) { const d = addDays(t0, i); groups.push([(i === 0 ? L("Today · ", "Hoy · ") : i === 1 ? L("Tomorrow · ", "Mañana · ") : "") + fmt(d), pend.filter(c => c.due === d)]); }
+  const filled = groups.filter(g => g[1].length);
+  return head + `<div class="bar"><span class="small">${pend.length} ${L("follow-ups", "follow-ups")}</span><span style="display:flex;gap:.4rem;flex-wrap:wrap">${pend.length ? `<button class="btn pri" data-ics="all">📅 ${L("Add all to calendar", "Agregar todos al calendario")}</button>` : ""}<a class="btn" href="#crm">${t("ch2t")}</a></span></div>
+  ${filled.length ? filled.map(([label, cs]) => `<div class="card"><h3 class="${label === L("Overdue", "Atrasados") ? "late" : ""}">${esc(label)}</h3><ul class="agenda">${cs.map(c => stepRow(c, t0)).join("")}</ul></div>`).join("") : `<p class="banner">${t("none")}</p>`}
+  <p class="small">${L("The calendar file (.ics) works with Google Calendar, Outlook and Apple Calendar. Overdue items are added for today.", "El archivo de calendario (.ics) funciona con Google Calendar, Outlook y Apple Calendar. Los atrasados se agregan para hoy.")}</p>
+  <h2>${L("Summary to copy", "Resumen para copiar")}</h2>
+  <div class="card"><div class="bar" style="margin:0 0 .4rem"><span class="small">${L("Paste it in your notes or send it to yourself.", "Pégalo en tus notas o envíatelo.")}</span><button class="btn" data-copytext="weekly">${t("copy")}</button></div><pre id="weeklytxt" style="white-space:pre-wrap;font:inherit;font-size:.9rem;margin:0">${esc(weeklyText())}</pre></div>`;
+}
+/* calendar (.ics) and CSV */
+function icsEsc(s){ return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsFor(cs){
+  const t0 = today(), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const ev = cs.map(c => { const d = c.due < t0 ? t0 : c.due; return ["BEGIN:VEVENT", `UID:${c.id}-${d}@the-key-for-sussex`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${addDays(d, 1).replace(/-/g, "")}`,
+    `SUMMARY:${icsEsc(c.next + " · " + c.name + (c.company ? " (" + c.company + ")" : ""))}`, `DESCRIPTION:${icsEsc("From your CRM in The Key for Sussex. Stage: " + (c.stage || "To contact") + (c.email ? ". Email: " + c.email : ""))}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEsc(c.next)}`, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT"].join("\r\n"); });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Key for Sussex//CRM//EN", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+async function saveBlob(name, blob){
+  let dl = null; try { dl = window.claude && claude.use ? await claude.use("downloads") : null; } catch (_) {}
+  if (dl) { try { await dl.save({filename: name, data: blob}); return; } catch (e) { if (e && e.code === "declined") return; } }
+  const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+function crmCsv(){
+  const cell = v => { let s = String(v ?? ""); if (/^[=+\-@\t]/.test(s)) s = "'" + s; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const cols = ["name", "company", "role", "email", "linkedin", "stage", "next", "due", "chat", "notes"];
+  return "\ufeff" + [cols.concat("last_activity").join(","), ...crm.rows.map(c => cols.map(k => cell(c[k])).concat(cell(lastAct(c))).join(","))].join("\r\n");
+}
+/* messages and coffee-chat questions */
+function guideFor(c){ const n = (c.company || "").toLowerCase(); return n ? CO.find(x => n.includes(x.name.toLowerCase()) || x.name.toLowerCase().includes(n)) : null; }
+/* Message templates. The student's own details live in their private "profile" doc, so each student's messages carry their own story. */
+const PROFILE_FIELDS = [
+  ["full", "Full name", "Nombre completo", "Jane Doe"],
+  ["programme", "Programme", "Programa", "MBA 2028"],
+  ["bg", "Your background (one sentence)", "Tu experiencia (una frase)", "Before the MBA, I worked in consulting in Madrid"],
+  ["shortBg", "Short background for LinkedIn notes", "Experiencia corta para notas de LinkedIn", "ex-consultant in Madrid"],
+  ["focus", "Roles you are exploring", "Roles que estás explorando", "strategy, operations and product in tech"],
+];
+function prof(){ return crm.profile || {}; }
+function firstName(n){ const w = String(n || "").trim().split(/\s+/)[0] || ""; return !w || /\d|alumni|team|intern|mba|recruit|hiring|manager/i.test(w) ? "" : w; }
+function hello(c){ const f = firstName(c.name); return f ? `Hi ${f}` : "Hi there"; }
+function myFirst(){ return (prof().full || "").trim().split(/\s+/)[0] || "[Your name]"; }
+function longMsg(c){
+  const P = prof(), co = c.company || "[company]";
+  const what = c.role && !/\b(MBA|alum|candidate|team)\b/i.test(c.role) ? `your role as ${c.role} at ${co}` : `your experience at ${co}`;
+  return `${hello(c)},\n\nI hope you're doing well. My name is ${myFirst()} and I'm a first-year ${P.programme && /MBA/i.test(P.programme) ? "MBA" : "[programme]"} student at London Business School. ${P.bg ? P.bg.replace(/\.?$/, ".") : "[One sentence on your background.]"} I'm now exploring roles in ${P.focus || "[roles you are exploring]"}.\n\nI came across your profile and found ${what} really interesting. I'd love to hear more about your experience.\n\nWould you be open to a 20-minute call or coffee in the coming weeks, whenever suits you?\n\nThanks a lot,\n${P.full || "[Your full name]"}\n${P.programme || "[Programme]"}, London Business School`;
+}
+function noteMsg(c){
+  const P = prof(), h = hello(c), co = c.company || "[company]", me = myFirst();
+  const opts = [
+    `${h}, I'm ${me}, a first-year MBA at LBS. ${P.bg ? P.bg.replace(/\.?$/, ",") : "[Your background],"} and I'm now exploring roles at ${co}. I'd love to hear about your experience there. Would you be open to a 20-minute chat?`,
+    `${h}, I'm ${me}, a first-year MBA at LBS${P.shortBg ? " (" + P.shortBg + ")" : ""}. I'm exploring roles at ${co} and would love to hear about your experience. Open to a 20-minute chat?`,
+    `${h}, I'm ${me}, an LBS MBA exploring roles at ${co}. Would you be open to a 20-minute chat about your experience?`];
+  return opts.find(x => x.length <= 300) || opts[opts.length - 1];
+}
+function confMsg(c){ return `${hello(c)}, I was at the [panel name] panel at LBS and really enjoyed your insights, but didn't get the chance to speak with you afterwards. I'm ${myFirst()}, a first-year MBA. Would you be open to a short chat whenever you have time? Thanks a lot!`; }
+function fuMsg(c){ return `${hello(c)}, I hope you're having a good week! I just wanted to gently follow up on my earlier message. I know things get busy, so no pressure at all. If you have a few minutes at some point, I'd really appreciate hearing about your experience.\n\nThanks a lot,\n${myFirst()}`; }
+function tplText(kind, c){
+  const co = c.company || "[company]";
+  if (kind === "first") return longMsg(c);
+  if (kind === "note") return noteMsg(c);
+  if (kind === "conf") return confMsg(c);
+  if (kind === "follow") return fuMsg(c);
+  if (kind === "thanks") return `${hello(c)},\n\nThank you for your time today. It was really helpful to hear about ${co}, especially [one thing you learned].\n\nI'll [the next step you agreed, e.g. apply to the internship / reach out to the person you suggested] and will keep you posted.\n\nBest,\n${myFirst()}`;
+  const g = guideFor(c);
+  return [`Coffee chat with ${c.name || "[name]"}${c.company ? " · " + c.company : ""}`, "",
+    "Open (2 min): who you are, why " + co + ", why them.", "",
+    `1. What does a typical week look like in your team${c.role ? " as " + c.role : ""}?`,
+    `2. What surprised you most when you joined ${co}?`,
+    "3. Which skills or experiences matter most to succeed in your role?",
+    `4. How do MBA interns work at ${co}: team, project, what makes a strong summer?`,
+    g && g.process.length ? `5. How did you prepare for the process (${strip(g.process[0]).split(":")[0].toLowerCase()}, tests, interviews)?` : "5. How did you prepare for the recruiting process?",
+    "6. Is there anything you wish you'd known before applying?",
+    "7. Is there anyone else you'd suggest I speak to?", "",
+    "Close: thank them, agree a next step, send a thank-you within 24 hours."].join("\n");
+}
+function msgCount(){
+  const ta = document.getElementById("msgtxt"), el = document.getElementById("msgcount"); if (!ta || !el) return;
+  const n = ta.value.length, short = ["note", "conf"].includes(crm.msgKind);
+  el.textContent = short ? `${n}/300 ${L("characters", "caracteres")}${n > 300 ? L(" · too long for a LinkedIn note", " · muy largo para una nota de LinkedIn") : ""}` : `${n} ${L("characters", "caracteres")}`;
+  el.style.color = short && n > 300 ? "var(--late)" : "";
+}
+function markTo(k){ return k === "follow" ? "Follow-up sent" : ["first", "note", "conf"].includes(k) ? "Message sent" : ""; }
+function markLabel(m){ return m === "Follow-up sent" ? L("Mark follow-up sent", "Marcar follow-up enviado") : L("Mark message sent", "Marcar mensaje enviado"); }
+function msgBlock(c){
+  const k = crm.msgKind || (c.stage === "Coffee chat booked" ? "questions" : c.stage === "Coffee chat done" ? "thanks" : c.stage === "Message sent" || c.stage === "Follow-up sent" ? "follow" : "first");
+  crm.msgKind = k;
+  const tabs = [["first", L("Long message", "Mensaje largo")], ["note", L("LinkedIn note", "Nota de LinkedIn")], ["conf", L("After a panel", "Después de un panel")], ["follow", "Follow-up"], ["thanks", "Thank-you"], ["questions", L("Coffee-chat questions", "Preguntas coffee chat")]];
+  const g = guideFor(c), P = prof(), missing = PROFILE_FIELDS.filter(f => !P[f[0]]).length;
+  const mt = markTo(k);
+  return `<div class="msgs"><b style="font-weight:600;font-size:.9rem">${L("Messages and coffee-chat prep", "Mensajes y preparación del coffee chat")}</b>
+  <details class="myprof"${missing ? " open" : ""}><summary>${L("Your details for the messages", "Tus datos para los mensajes")}${missing ? ` · <span style="color:var(--late)">${L("fill these once", "complétalos una vez")}</span>` : ""}</summary>
+  <form id="profform" class="form" style="margin-top:.5rem">${PROFILE_FIELDS.map(([key, en, es, ph]) => `<label${key === "bg" || key === "focus" ? ' class="full"' : ""}>${L(en, es)}<input name="${key}" value="${esc(P[key] || "")}" placeholder="${esc(ph)}"></label>`).join("")}
+  <div class="full bar" style="margin:0"><span class="small">${L("Private to you, like your contacts.", "Privado, como tus contactos.")}</span><button class="btn">${t("save")}</button></div></form></details>
+  <div class="stagechips" style="margin:.5rem 0">${tabs.map(([v, l]) => `<button type="button" data-msg="${v}" aria-pressed="${v === k}">${esc(l)}</button>`).join("")}</div>
+  <textarea id="msgtxt" style="min-height:${["note", "conf"].includes(k) ? "7rem" : "13rem"}">${esc(tplText(k, c))}</textarea>
+  <p class="small" id="msgcount" style="margin:.2rem 0 0"></p>
+  <div class="bar"><span class="small">${g ? `<a href="#co-${g.key}">${esc(g.name)} ${L("guide", "guía")} →</a> · ` : ""}${L("Fill in any [brackets] before sending.", "Completa los [corchetes] antes de enviar.")}</span><span style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn" data-msgcopy="1">${t("copy")}</button>${crm.rows.some(x => x.id === c.id) ? `<button type="button" class="btn" id="marksent" data-marksent="${esc(mt)}"${mt ? "" : " hidden"}>${markLabel(mt)}</button>` : ""}<button type="button" class="btn pri" data-msgai="1">${L("Improve with Claude", "Mejorar con Claude")} ↗</button></span></div>
+  <p class="small" id="msgnote" style="margin:0"></p></div>`;
+}
+async function improveMsg(btn){
+  const c = crm.rows.find(x => x.id === (crm.sheet && crm.sheet.id)) || crm.draft; const ta = document.getElementById("msgtxt"); if (!c || !ta) return;
+  if (sampleNs === undefined) sampleNs = window.claude && claude.use ? await claude.use("sample").catch(() => null) : null;
+  const note = document.getElementById("msgnote");
+  if (!sampleNs) { note.textContent = L("Claude isn't available here. The template still works: copy it and edit the [brackets].", "Claude no está disponible aquí. La plantilla sirve igual: cópiala y completa los [corchetes]."); return; }
+  const g = guideFor(c), kind = crm.msgKind;
+  const ctx = {contact: {name: c.name, company: c.company, role: c.role, stage: c.stage, notes: c.notes || ""}, company: g ? {name: g.name, about: g.profile && g.profile.about, process: g.process.map(strip), timing: strip(g.timing)} : null};
+  const prompt = `You help an LBS MBA student network for Tech internships in London. Improve this ${kind === "questions" ? "coffee-chat question list" : "outreach message"} for the contact below. Write in English. ${kind === "questions" ? "Keep 6–8 specific questions, tailored to the person's role and company, plus a short opening and closing." : "Keep it under 110 words, warm, specific and easy to say yes to; one clear ask."} Use only the facts given: don't invent anything about the person or the student. Keep any [bracketed] placeholders the student still has to fill in. Return only the text.\n\nCONTEXT:\n${JSON.stringify(ctx)}\n\nCURRENT TEXT:\n${ta.value}`;
+  const old = btn.textContent; btn.textContent = L("Writing…", "Escribiendo…"); btn.disabled = true; note.textContent = "";
+  try { const r = await sampleNs(prompt, {modelTier: "quick", onText: u => { ta.value = u.text; }}); ta.value = r.text; note.textContent = L("Written by Claude from your notes and this guide's data. Check it before sending.", "Escrito por Claude con tus notas y los datos de esta guía. Revísalo antes de enviar."); }
+  catch (e) { note.textContent = e && e.code === "rate_limited" ? L("Too many requests. Try again in a moment.", "Demasiadas solicitudes. Intenta en un momento.") : L("Claude couldn't answer. The template still works.", "Claude no pudo responder. La plantilla sirve igual."); }
+  finally { btn.textContent = old; btn.disabled = false; }
+}
+/* add to CRM from the alumni network and company guides */
+let crmWait = null;
+function crmReady(){ if (crm.state === "ready" || crm.state === "nodb") return Promise.resolve(); crmInit(); return crmWait || (crmWait = new Promise(res => { const iv = setInterval(() => { if (crm.state === "ready" || crm.state === "nodb") { clearInterval(iv); crmWait = null; res(); } }, 200); })); }
+async function addToCrm(btn){
+  const p = {name: btn.dataset.an || "", company: btn.dataset.ac || "", role: btn.dataset.ar || "", email: btn.dataset.ae || "", notes: btn.dataset.anote || ""};
+  btn.disabled = true; await crmReady();
+  if (crm.state !== "ready") { toastMsg(t("signIn")); btn.disabled = false; return; }
+  const key = s => String(s || "").trim().toLowerCase();
+  if (crm.rows.some(c => key(c.name) === key(p.name) && key(c.company) === key(p.company))) { toastMsg(L("Already in your CRM", "Ya está en tu CRM")); btn.textContent = "✓"; return; }
+  const c = {id: "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...p, stage: "To contact", log: []};
+  logIt(c, "Contact created"); const n = proposeNext("To contact"); c.next = n.next; c.due = n.due; c.nextDone = false;
+  await putContact(c); btn.textContent = "✓"; toastMsg(L("Added to your CRM: ", "Agregado a tu CRM: ") + p.name);
+}
+function addBtn(p){ return `<button class="addcrm" data-addcrm="1" data-an="${esc(p.name)}" data-ac="${esc(p.company)}" data-ar="${esc(p.role || "")}" data-ae="${esc(p.email || "")}" data-anote="${esc(p.notes || "")}" title="${L("Add to my CRM", "Agregar a mi CRM")}">+ CRM</button>`; }
+function renderCrmOnly(){ const keep = crm.sheet; route(true); if (keep) openSheet(keep.kind, keep.id, true); }
+function openSheet(kind, id, keepScroll){
+  crm.sheet = {kind, id};
+  const el = document.getElementById("sheet"); if (!el) return;
+  if (kind === "contact") {
+    const c = crm.rows.find(x => x.id === id) || crm.draft; if (!c) return;
+    el.innerHTML = `<div class="card" style="margin-top:1.2rem" id="contactcard"><div class="bar"><h3>${esc(c.name || t("add").replace("+ ", ""))}</h3><button class="btn" data-crm="close">${t("close")}</button></div>
+    <form class="form" id="cform">
+      <label>${t("name")}<input name="name" value="${esc(c.name)}" required></label>
+      <label>${t("company")}<input name="company" value="${esc(c.company)}"></label>
+      <label>${t("role")}<input name="role" value="${esc(c.role)}"></label>
+      <label>${t("email")}<input name="email" value="${esc(c.email)}"></label>
+      <label class="full">${t("li")}<input name="linkedin" value="${esc(c.linkedin)}"></label>
+      <div class="full"><span class="small">${t("stage")}</span><div class="stagechips">${STAGES.map(s => `<button type="button" data-stageset="${esc(s)}" aria-pressed="${(c.stage || "To contact") === s}">${esc(s)}</button>`).join("")}</div></div>
+      <label>${t("next")}<input name="next" value="${esc(c.next)}"></label>
+      <label>${t("due")}<input name="due" type="date" value="${esc(c.due)}"></label>
+      <label>${L("Coffee chat date", "Fecha del coffee chat")}<input name="chat" type="date" value="${esc(c.chat)}"></label><p class="small full" id="nexthint" style="margin:0"></p>
+      <label class="full">${t("notes")}<textarea name="notes">${esc(c.notes)}</textarea></label>
+      <div class="full bar"><button type="button" class="btn" data-crm="del">${t("del")}</button><button class="btn pri">${t("save")}</button></div>
+    </form>
+    ${msgBlock(c)}
+    ${safeLi(c)}<b style="font-weight:600;font-size:.85rem">${t("history")}</b><ul class="log">${(c.log || []).slice().reverse().map(l => `<li><span>${esc(l.d)}</span>${esc(l.t)}</li>`).join("")}</ul></div>`;
+    crm.pendingStage = c.stage || "To contact";
+  } else if (kind === "import") {
+    el.innerHTML = `<div class="card" style="margin-top:1.2rem"><div class="bar"><h3>${t("impT")}</h3><button class="btn" data-crm="close">${t("close")}</button></div><p class="small">${t("impS")}</p><textarea id="imptxt" placeholder="Jane Doe, Spotify, Product Manager, Message sent"></textarea><div class="bar"><span></span><button class="btn pri" data-crm="doimport">${t("impB")}</button></div></div>`;
+  } else if (kind === "weekly") {
+    const txt = weeklyText();
+    el.innerHTML = `<div class="card" style="margin-top:1.2rem"><div class="bar"><h3>${t("weekly")}</h3><span style="display:flex;gap:.4rem"><button class="btn" data-copytext="weekly">${t("copy")}</button><button class="btn" data-crm="close">${t("close")}</button></span></div><pre id="weeklytxt" style="white-space:pre-wrap;font:inherit;font-size:.9rem;margin:0">${esc(txt)}</pre></div>`;
+  }
+  msgCount();
+  if (!keepScroll) el.scrollIntoView({behavior: "smooth", block: "start"});
+}
+function safeLi(c){ return https(c.linkedin) ? `<p><a href="${esc(c.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a></p>` : ""; }
+function weeklyText(){
+  const t0 = today(), from = addDays(t0, -7), wk = addDays(t0, 7);
+  const moved = [], pend = crm.rows.filter(c => c.next && c.due && !c.nextDone && c.stage !== "Closed");
+  crm.rows.forEach(c => (c.log || []).forEach(l => { const m = /Stage → (.+)$/.exec(l.t); if (m && l.d >= from) moved.push(`- ${c.name} (${c.company}) → ${m[1]}`); }));
+  const cold = crm.rows.filter(c => c.stage !== "Closed" && dayDiff(((c.log || []).slice(-1)[0] || {}).d || t0, t0) > 14);
+  return [`Weekly update · ${from} → ${t0}`, "", `Stage moves (${moved.length}):`, ...moved, "",
+    `Overdue (${pend.filter(c => c.due < t0).length}):`, ...pend.filter(c => c.due < t0).map(c => `- ${c.name} (${c.company}): ${c.next} · ${c.due}`), "",
+    `Next 7 days:`, ...pend.filter(c => c.due >= t0 && c.due <= wk).map(c => `- ${c.name} (${c.company}): ${c.next} · ${c.due}`), "",
+    `No activity for 14+ days (${cold.length}):`, ...cold.map(c => `- ${c.name} (${c.company}) · ${c.stage}`), "",
+    "Pipeline:", ...STAGES.map(s => [s, crm.rows.filter(c => (c.stage || "To contact") === s).length]).filter(x => x[1]).map(x => `- ${x[0]}: ${x[1]}`)].join("\n");
+}
+async function moveStage(id, stage){
+  const c = crm.rows.find(x => x.id === id); if (!c || c.stage === stage) return;
+  c.stage = stage; logIt(c, "Stage → " + stage); const pr = proposeNext(stage, c.chat); if (pr) { c.next = pr.next; c.due = pr.due; c.nextDone = false; logIt(c, "Next step: " + pr.next); } await putContact(c); if (pr) toastMsg(L("Next step: ", "Próximo paso: ") + pr.next + (pr.due ? " · " + fmt(pr.due) : ""));
+}
+
+/* ---------------- LBS alumni network ---------------- */
+const netState = {s: "Tech", c: "", p: "", q: "", n: 120};
+function netFiltered(){
+  const N = D.network, q = netState.q.trim().toLowerCase();
+  return N.rows.filter(r => (!netState.s || r.s === netState.s) && (!netState.c || r.y === netState.c) && (!netState.p || r.p === netState.p) &&
+    (!q || (r.n + " " + r.co).toLowerCase().includes(q)))
+    .sort((a, b) => b.y.localeCompare(a.y) || a.co.localeCompare(b.co) || a.n.localeCompare(b.n));
+}
+function netResults(){
+  const rows = netFiltered(), cos = {};
+  rows.forEach(r => { const k = r.co.toLowerCase(); (cos[k] = cos[k] || {name: r.co, n: 0}).n++; });
+  const top = Object.values(cos).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 14);
+  const area = r => r.i.includes(" - ") ? r.i.split(/\s+-\s+/).slice(1).join(" - ") : r.i;
+  return `<p class="small" style="margin:.2rem 0"><b style="font-weight:600;color:var(--fg)">${rows.length}</b> ${t("nRes")} · <b style="font-weight:600;color:var(--fg)">${Object.keys(cos).length}</b> ${t("nCos")}</p>
+  ${top.length > 1 ? `<p class="small" style="margin:.6rem 0 0">${t("nTop")}</p><div class="cochips">${top.map(c => `<button class="chip" data-netco="${esc(c.name)}">${esc(c.name)} · ${c.n}</button>`).join("")}</div>` : ""}
+  ${rows.length ? `<div class="card" style="padding:.4rem .7rem;overflow-x:auto"><table class="ntable"><thead><tr><th>${t("thName")}</th><th>${t("thCo")}</th><th>${t("thArea")}</th><th>${t("thCountry")}</th><th>${t("thSummer")}</th><th>${t("thEmail")}</th></tr></thead><tbody>
+  ${rows.slice(0, netState.n).map(r => `<tr><td><b style="font-weight:600">${esc(r.n)}</b><br><small>${esc(r.c)}</small><br>${addBtn({name: r.n, company: r.co, email: /^[^\s@]+@[^\s@]+$/.test(r.e) ? r.e : "", notes: "LBS internship directory · " + r.c + " · summer " + r.y + " at " + r.co})}</td><td>${esc(r.co)}</td><td><small>${esc(area(r))}</small></td><td><small>${esc(r.k)}</small></td><td>${esc(r.y)}</td><td class="em">${/^[^\s@]+@[^\s@]+$/.test(r.e) ? `<a href="mailto:${esc(r.e)}">${esc(r.e)}</a>` : ""}</td></tr>`).join("")}</tbody></table></div>
+  ${rows.length > netState.n ? `<p style="margin:.8rem 0 0"><button class="btn" data-netmore="1">${t("more")} (${rows.length - netState.n})</button></p>` : ""}` : `<p class="banner">${t("none2")}</p>`}`;
+}
+function network(){
+  const N = D.network;
+  const head = `<a class="back" href="#assistant">${t("backA")}</a><p class="small" style="margin:0">${t("ch1")} · ${t("ch1t")}</p><h1>${t("netT")}</h1><p class="lede">${t("netS")}</p>`;
+  if (!N) return head + `<p class="banner">${t("noNet")}</p>${numbersBlock()}`;
+  const cnt = {}; N.rows.forEach(r => cnt[r.s] = (cnt[r.s] || 0) + 1);
+  const secs = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const ys = [...new Set(N.rows.map(r => r.y))].sort().reverse(), ps = [...new Set(N.rows.map(r => r.p))].sort();
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
+  return head + `<p class="banner">${t("netNote")}</p>
+  <div class="filters" id="netf">
+    <label>${t("fSector")}<select name="s">${opt("", t("all"), netState.s)}${secs.map(([k, n]) => opt(k, k + " (" + n + ")", netState.s)).join("")}</select></label>
+    <label>${t("fCohort")}<select name="c">${opt("", t("all"), netState.c)}${ys.map(y => opt(y, (lang === "es" ? "Verano " : "Summer ") + y, netState.c)).join("")}</select></label>
+    <label>${t("fProg")}<select name="p">${opt("", t("all"), netState.p)}${ps.map(p => opt(p, p, netState.p)).join("")}</select></label>
+    <label>${t("fQ")}<input name="q" value="${esc(netState.q)}" placeholder="Amazon, Revolut…" autocomplete="off"></label>
+  </div>
+  <div id="netres">${netResults()}</div>
+  <p class="small" style="margin:.8rem 0 0">${esc(N.source)} · ${esc(N.checked)}</p>
+  ${numbersBlock()}`;
+}
+function netUpdate(){ const el = document.getElementById("netres"); if (el) el.innerHTML = netResults(); }
+document.addEventListener("input", e => {
+  if (e.target.id === "msgtxt") { msgCount(); return; }
+  if (e.target.id === "crmq") { crm.q = e.target.value; const b = document.getElementById("crmboard"); if (b) b.innerHTML = crmBoard(); return; }
+  const f = e.target.closest && e.target.closest("#netf"); if (!f) return;
+  netState[e.target.name] = e.target.value; netState.n = 120; netUpdate();
+});
+
+/* ---------------- key materials ---------------- */
+function materials(){
+  const M = D.materials;
+  return `<a class="back" href="#home">${t("back")}</a><p class="small" style="margin:0">${t("ch3")}</p><h1>${t("matT")}</h1><p class="lede">${t("matS")}</p>
+  <p class="banner">${esc(M.note)}</p>
+  ${M.groups.map(g => `<h2>${esc(lang === "es" ? g.es : g.title)}</h2><div class="mats">${g.items.map(it => `<div class="card mat"><h3>${esc(it.title)}</h3><p>${esc(it.what)}</p>
+    <span class="meta">${esc(it.type)}${it.size ? " · " + esc(it.size) : ""} · ${https(it.src) ? `${t("matSrc")}: <a href="${esc(it.src)}" target="_blank" rel="noopener">${esc(it.srcLabel)} ↗</a>` : esc(it.srcLabel)}</span>
+    <div class="acts">${it.dl ? `<button class="btn pri" data-dl="${esc(it.dl)}">${t("matDl")}</button>` : `<button class="btn pri" data-mat="${esc(it.file)}" data-name="${esc(it.name || it.file.split("/").pop())}">${t("matDl")}</button><a class="small" href="${esc(it.file)}" target="_blank" rel="noopener">${lang === "es" ? "Abrir" : "Open"} ↗</a>`}</div></div>`).join("")}</div>`).join("")}
+  <p class="small" style="margin-top:1.2rem">${lang === "es" ? "Revisado el" : "Checked on"} ${esc(M.checked)}.</p>`;
+}
+async function getMaterial(path, btn, nm){
+  const name = nm || path.split("/").pop();
+  const old = btn.textContent; btn.textContent = "…"; btn.disabled = true;
+  try {
+    const blob = await (await fetch(path)).blob();
+    let dl = null; try { dl = window.claude && claude.use ? await claude.use("downloads") : null; } catch (_) {}
+    if (dl) { try { await dl.save({filename: name, data: blob}); return; } catch (e) { if (e && e.code === "declined") return; } }
+    const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  } catch (_) { window.open(path, "_blank", "noopener"); }
+  finally { btn.textContent = old; btn.disabled = false; }
+}
+
+/* ---------------- side nav ---------------- */
+function sideNav(h){
+  const cur = x => h === x ? ' aria-current="page"' : "";
+    return `<span class="lab">The Key for Sussex</span><a href="#home"${cur("home")}>${t("navHome")}</a>
+  <span class="lab">${t("ch1")}</span><a href="#assistant"${h === "assistant" || h === "sources" ? ' aria-current="page"' : ""}>${t("ch1t")}<span class="small" style="display:block;font-weight:400">${t("navSrc")}</span></a>
+  <a class="sub" href="#sectors"${cur("sectors")}>${t("navSec")}</a>
+  <a class="sub" href="#network"${cur("network")}>${t("navNet")}</a><a class="sub" href="#companies"${h === "companies" || h.startsWith("co-") ? ' aria-current="page"' : ""}>${t("navCo")}</a>
+  <span class="lab">${t("ch2")}</span><a href="#crm"${cur("crm")}>${t("ch2t")}</a><a class="sub" href="#weekly"${cur("weekly")}>${t("weekly")}</a><a class="sub" href="#outreach"${cur("outreach")}>${lang === "es" ? "Mensajes de outreach" : "Outreach messages"}</a>
+  <span class="lab">${t("ch3")}</span><a href="#materials"${cur("materials")}>${t("navMat")}</a>
+  <span class="lab">+</span><a href="#add-ons"${cur("add-ons")}>${t("addons")}</a>`;
+}
+
+/* ---------------- add-ons ---------------- */
+function chromeSetup(){
+  const es = lang === "es";
+  const steps = es ? [
+    "En Chrome, toca tu foto arriba a la derecha → <b>Agregar</b> y crea un perfil nuevo, por ejemplo \"The Key\". Úsalo solo para recruiting: así Claude no ve tu correo personal ni tus otras cuentas.",
+    "En ese perfil, instala la extensión <b>Claude in Chrome</b> desde la Chrome Web Store e inicia sesión con tu cuenta de Claude.",
+    "En ese mismo perfil, entra tú a 12twenty, myLBS, GraduatesFirst y LinkedIn, y marca \"Mantener la sesión iniciada\". El login de LBS pide MFA: lo haces tú, una vez.",
+    "Cuando le pidas a Claude que lea una página, deja abierta esa ventana de Chrome. Si tienes la extensión también en tu perfil personal, dile que use solo el perfil \"The Key\"."
+  ] : [
+    "In Chrome, click your picture at the top right → <b>Add</b> and create a new profile, e.g. \"The Key\". Use it only for recruiting, so Claude never sees your personal email or other accounts.",
+    "In that profile, install the <b>Claude in Chrome</b> extension from the Chrome Web Store and sign in with your Claude account.",
+    "In the same profile, sign in yourself to 12twenty, myLBS, GraduatesFirst and LinkedIn, and tick \"Stay signed in\". The LBS sign-in asks for MFA: you do it, once.",
+    "When you ask Claude to read a page, keep that Chrome window open. If the extension is also in your personal profile, tell Claude to use only the \"The Key\" profile."
+  ];
+  const rules = es ? [
+    "Nunca le des tus contraseñas a Claude. Si una página pide iniciar sesión, Claude se detiene y te avisa.",
+    "Una página a la vez, a ritmo de persona. LinkedIn puede bloquear cuentas que leen muchos perfiles rápido.",
+    "Claude no envía mensajes, solicitudes de conexión ni postulaciones por ti. Lo que encuentra son sugerencias.",
+    "Cada dato que traiga debe decir de dónde salió y en qué fecha."
+  ] : [
+    "Never give Claude your passwords. If a page asks you to sign in, Claude stops and tells you.",
+    "One page at a time, at a person's pace. LinkedIn may block accounts that read many profiles quickly.",
+    "Claude doesn't send messages, connection requests or applications for you. What it finds are suggestions.",
+    "Every fact it brings back should say where it came from and when."
+  ];
+  return `<div class="card prompt" style="border-left:4px solid var(--accent, #8a6d3b)"><h3>${es ? "Antes de empezar: un perfil de Chrome para Claude" : "Before you start: a Chrome profile for Claude"}</h3>
+  <p class="small" style="margin:.2rem 0 .6rem">${es ? "Para que Claude lea 12twenty, myLBS, GraduatesFirst o LinkedIn por ti, necesita un navegador donde tú ya iniciaste sesión. Hazlo una vez:" : "For Claude to read 12twenty, myLBS, GraduatesFirst or LinkedIn for you, it needs a browser where you are already signed in. Do this once:"}</p>
+  <ol>${steps.map(x => `<li>${x}</li>`).join("")}</ol>
+  <p style="margin:.8rem 0 .2rem"><b style="font-weight:600">${es ? "Reglas" : "Rules"}</b></p><ul>${rules.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+function addons(){
+  return `<a class="back" href="#home">${t("back")}</a><h1>${t("addT")}</h1><p class="lede">${t("addS")}</p>
+  ${chromeSetup()}
+  ${D.prompts.map((p, i) => `<div class="card prompt"><div class="hd"><div><h3>${esc(p.title)}</h3><p class="small" style="margin:.2rem 0 0">${esc(p.why)}</p></div><button class="btn" data-copy="${i}">${t("copy")}</button></div><pre id="pr-${i}">${esc(p.body.replace("__SELF__", SELF))}</pre></div>`).join("")}`;
+}
+
+/* ---------------- router ---------------- */
+const ui = {sector: null, co: null, src: "careercentre"};
+function route(keepScroll){
+  const h = (location.hash || "#home").slice(1);
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const app = document.getElementById("app");
+  if (h !== "crm") crm.sheet = null;
+  app.innerHTML = h === "assistant" ? assistant() : h === "sectors" ? sectorsView() : h === "sources" ? assistant() : h === "companies" ? companies() : h.startsWith("co-") ? company(h.slice(3)) :
+    h === "ask" ? askView() : h === "crm" ? crmView() : h === "weekly" ? weeklyView() : h === "outreach" ? outreachView() : h === "add-ons" ? addons() : h === "network" ? network() : h === "materials" ? materials() : home();
+  document.getElementById("side").innerHTML = sideNav(h === "" ? "home" : h);
+  if (h === "crm" || h === "weekly") crmInit();
+  const bar = ["assistant","ask","companies","sources","network","sectors"].includes(h) || h.startsWith("co-");
+  document.getElementById("chatbar").hidden = !bar; document.body.classList.toggle("has-bar", bar);
+  document.getElementById("bq").placeholder = t("barPh");
+  requestAnimationFrame(drawWires);
+  if (h === "sources" && !keepScroll) { requestAnimationFrame(() => document.getElementById("srcmap").scrollIntoView()); return; }
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+let toastT;
+const FILES = {
+  "tech-internships": () => {
+    const st = D.techStats, cs = st.cohorts, q = v => /[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+    const lines = ["Company,Main Tech subsector,LBS MBA internships (total),of which in the UK," + cs.map(c => q(c.cohort)).join(",")];
+    st.employersWith2plus.forEach(e => lines.push([q(e.name), q(e.sub), e.total, e.uk, ...cs.map(c => e.cohorts[c.cohort] || 0)].join(",")));
+    lines.push("", "Subsector," + cs.map(c => q(c.cohort)).join(","));
+    const subs = {}; cs.forEach((c, i) => c.subsectors.forEach(([k, n]) => { (subs[k] = subs[k] || cs.map(() => 0))[i] += n; }));
+    Object.entries(subs).forEach(([k, v]) => lines.push([q(k), ...v].join(",")));
+    lines.push("", "Source: " + st.source + ". Companies with 2+ internships only. No names or emails.");
+    return {filename: "lbs-tech-internships-2022-2025.csv", data: lines.join("\n")};
+  },
+  "outreach-templates": () => ({filename: "outreach-templates-tech.txt", data: OUTREACH})
+};
+const OUTREACH = `Outreach templates for Tech recruiting · The Key for Sussex
+Written for LBS MBA students. Adapt every message: short, specific, one clear ask.
+
+HOW TO PREPARE (any message)
+1. Research: their role, team, recent posts or company news, and what you share (LBS, past employer, country).
+2. Connection: open with that shared point in one line.
+3. Ask: one small, specific request (15–20 minutes, or one question).
+4. Follow-up: thank them within 24 hours. No reply after 1–2 weeks? Chase once, adding why meeting would be useful. After that, let it go: some people never reply, and that is fine.
+
+How well do you know them?
+- Never met: lead with the shared point and a specific question.
+- Met briefly: name where you met and what you talked about.
+- Some relationship: catch up first, then ask.
+- Close: be direct about what you need.
+
+1) LBS alum at a Tech company (LinkedIn note, under 300 characters)
+Hi [Name], I'm an MBA2028 at LBS exploring [product / strategy] roles in [subsector]. Your move from [past role] to [Company] stood out. Could I ask you 2–3 questions in a 15-minute call? Thank you, [Your name]
+
+2) Second-year who interned there (email)
+Subject: MBA2028 question about your summer at [Company]
+Hi [Name], I saw on the internship directory that you spent last summer at [Company]. I'm preparing for [role] internships and would love to hear how the process ran and what made the internship valuable. Would you have 15 minutes in the next two weeks? Best, [Your name]
+
+3) Someone you met at an event
+Hi [Name], it was great to talk at [event] about [topic]. Your point on [detail] stayed with me. I'd love to continue the conversation for 15 minutes when it suits you. Best, [Your name]
+
+4) Person outside the LBS network (email found with Hunter.io)
+Subject: LBS MBA student – question about [team] at [Company]
+Hi [Name], I'm an MBA student at London Business School focused on [subsector]. I've followed [Company]'s [launch / round / product] and have one question about how your team approaches [topic]. Would you be open to a short call? Thank you, [Your name]
+
+5) Thank-you after a coffee chat
+Hi [Name], thank you for your time today. Your advice on [specific point] was really helpful and I'll [action you'll take]. I'll keep you posted on how it goes. Best, [Your name]
+
+6) Follow-up after no reply (1–2 weeks later, only once)
+Hi [Name], following up on my note from [date]. I'm preparing for [role] interviews at [Company] and your experience in [team] would help me understand [specific point]. Even 15 minutes would be valuable. Thank you, [Your name]
+
+Avoid: misspelt names, vague asks ("any advice?"), asking for a job in the first message, long paragraphs.
+`;
+async function downloadFile(kind, btn){
+  const mk = FILES[kind]; if (!mk) return;
+  const file = mk();
+  let dl = null; try { dl = window.claude && claude.use ? await claude.use("downloads") : null; } catch (_) {}
+  if (dl) { try { await dl.save(file); return; } catch (e) { if (e && e.code === "dismissed") return; } }
+  let el = document.getElementById("dlsheet");
+  if (!el) { el = document.createElement("div"); el.id = "dlsheet"; (btn.closest(".card") || document.getElementById("app")).after(el); }
+  el.innerHTML = `<div class="card dlsheet" style="margin-top:.8rem"><div class="bar"><h3>${esc(file.filename)}</h3><span style="display:flex;gap:.4rem"><button class="btn" data-dlcopy="1">${t("copy")}</button><button class="btn" onclick="this.closest('#dlsheet').remove()">${t("close")}</button></span></div><p class="small">${t("dlNo")}</p><pre id="dltxt">${esc(file.data)}</pre></div>`;
+  el.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function toastMsg(m){ let el = document.getElementById("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "banner"; el.style.cssText = "position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:30rem;margin:0 auto;z-index:9;background:var(--fg);color:var(--bg)"; document.body.appendChild(el); } el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3500); }
+
+async function copyText(txt, btn){
+  try { await navigator.clipboard.writeText(txt); btn.textContent = t("copied"); }
+  catch { btn.textContent = t("sel"); }
+  setTimeout(() => { btn.textContent = t("copy"); }, 2500);
+}
+
+document.addEventListener("click", async e => {
+  const el = e.target.closest("button,[data-sector],[data-open]"); if (!el) return;
+  if (el.dataset.lang) { lang = el.dataset.lang; try { localStorage.setItem("tks-lang", lang); } catch(_) {} route(true); return; }
+  if (el.dataset.q) { runAsk(el.dataset.q); return; }
+  if (el.dataset.claude) { const h = document.getElementById(el.dataset.into); el.parentElement.remove(); if (h) askClaude(el.dataset.claude, h); return; }
+  if (el.dataset.co) { e.stopPropagation(); ui.co = ui.co === el.dataset.co ? null : el.dataset.co; route(true); return; }
+  if (el.dataset.sector && !e.target.closest(".sdetail")) { ui.sector = ui.sector === el.dataset.sector ? null : el.dataset.sector; ui.co = null; route(true); return; }
+  if (el.dataset.src) { ui.src = el.dataset.src; route(true); if (innerWidth <= 640) document.querySelector(".srcd")?.scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  if (el.dataset.copy) { copyText(D.prompts[+el.dataset.copy].body.replace("__SELF__", SELF), el); return; }
+  if (el.dataset.copytext) { copyText(weeklyText(), el); return; }
+  if (el.dataset.dl) { downloadFile(el.dataset.dl, el); return; }
+  if (el.dataset.mat) { getMaterial(el.dataset.mat, el, el.dataset.name); return; }
+  if (el.dataset.netco) { netState.q = el.dataset.netco; const i = document.querySelector('#netf [name="q"]'); if (i) i.value = netState.q; netUpdate(); return; }
+  if (el.dataset.netmore) { netState.n += 200; netUpdate(); return; }
+  if (el.dataset.dlcopy) { copyText(document.getElementById("dltxt").textContent, el); return; }
+  if (el.dataset.stageset) { crm.pendingStage = el.dataset.stageset; el.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === el)));
+    const f = document.getElementById("cform"), pr = f && proposeNext(crm.pendingStage, f.elements.chat.value), h = document.getElementById("nexthint");
+    if (pr) { f.elements.next.value = pr.next; f.elements.due.value = pr.due; if (h) h.textContent = L("Next step suggested for this stage. You can change it before saving.", "Próximo paso sugerido para esta etapa. Puedes cambiarlo antes de guardar.") + (NEXT_RULES[crm.pendingStage].chat && !pr.due ? " " + L("Add the coffee chat date to set the day.", "Agrega la fecha del coffee chat para fijar el día.") : ""); }
+    return; }
+  if (el.dataset.addcrm) { e.preventDefault(); addToCrm(el); return; }
+  if (el.dataset.msg) { crm.msgKind = el.dataset.msg; el.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === el))); const c = crm.rows.find(x => x.id === (crm.sheet && crm.sheet.id)) || crm.draft; if (c) { const ta = document.getElementById("msgtxt"); ta.value = tplText(crm.msgKind, c); ta.style.minHeight = ["note", "conf"].includes(crm.msgKind) ? "7rem" : "13rem"; } document.getElementById("msgnote").textContent = ""; msgCount(); const mb = document.getElementById("marksent"); if (mb) { const m = markTo(crm.msgKind); mb.hidden = !m; mb.dataset.marksent = m; mb.textContent = markLabel(m); } return; }
+  if (el.dataset.copyout) { copyText(outreachParts().items[+el.dataset.copyout].body, el); return; }
+  if (el.dataset.marksent) { const c = crm.rows.find(x => x.id === (crm.sheet && crm.sheet.id)); if (c) { await moveStage(c.id, el.dataset.marksent); crm.msgKind = null; } return; }
+  if (el.dataset.msgcopy) { copyText(document.getElementById("msgtxt").value, el); return; }
+  if (el.dataset.msgai) { improveMsg(el); return; }
+  if (el.dataset.ics) { const t0 = today(); const cs = el.dataset.ics === "all" ? pendingOf(crm.rows).filter(c => c.due <= addDays(t0, 6)) : crm.rows.filter(c => c.id === el.dataset.ics && c.due); if (!cs.length) { toastMsg(L("Set a date for the next step first.", "Primero pon una fecha al próximo paso.")); return; } saveBlob(cs.length > 1 ? "follow-ups-" + t0 + ".ics" : "follow-up-" + (cs[0].name || "contact").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics", new Blob([icsFor(cs)], {type: "text/calendar"})); return; }
+  if (el.dataset.open && !e.target.closest("select")) { crm.draft = null; crm.msgKind = null; openSheet("contact", el.dataset.open); return; }
+  const a = el.dataset.crm; if (!a) return;
+  if (a === "close") { crm.sheet = null; document.getElementById("sheet").innerHTML = ""; }
+  else if (a === "csv") { if (!crm.rows.length) { toastMsg(t("empty")); return; } saveBlob("my-crm-" + today() + ".csv", new Blob([crmCsv()], {type: "text/csv"})); }
+  else if (a === "new") { crm.msgKind = null; crm.draft = {id: "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: "", company: "", role: "", stage: "To contact", log: []}; openSheet("contact", crm.draft.id); document.querySelector('#cform [name="name"]').focus(); }
+  else if (a === "import") openSheet("import");
+  else if (a === "weekly") openSheet("weekly");
+  else if (a === "del") {
+    if (el.dataset.sure !== "1") { el.dataset.sure = "1"; el.textContent = t("sure"); return; }
+    const id = crm.sheet && crm.sheet.id; crm.sheet = null; document.getElementById("sheet").innerHTML = "";
+    if (crm.rows.some(x => x.id === id)) try { await crm.col.doc(id).delete(); } catch (_) { toastMsg("Couldn't delete. Try again."); }
+  }
+  else if (a === "doimport") {
+    const lines = document.getElementById("imptxt").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    let n = 0;
+    for (const l of lines) {
+      const f = l.split(/\t|,/).map(x => x.trim());
+      if (!f[0]) continue;
+      const stage = STAGES.find(s => s.toLowerCase() === (f[3] || "").toLowerCase()) || "To contact";
+      const c = {id: "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name: f[0], company: f[1] || "", role: f[2] || "", stage, log: [{d: today(), t: "Imported"}]};
+      await putContact(c); n++;
+    }
+    crm.sheet = null; document.getElementById("sheet").innerHTML = ""; toastMsg((lang === "es" ? "Importados: " : "Imported: ") + n);
+  }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset && e.target.dataset.sector) { e.preventDefault(); e.target.click(); } });
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (e.target.id === "homeask") runAsk(document.getElementById("hq").value);
+  else if (e.target.id === "barask") { const q = document.getElementById("bq"); runAsk(q.value); q.value = ""; }
+  else if (e.target.id === "profform") {
+    const fd = new FormData(e.target), p = {};
+    PROFILE_FIELDS.forEach(([k]) => p[k] = String(fd.get(k) || "").trim());
+    try { await crm.col.doc("profile").set(p); crm.profile = p; toastMsg(L("Saved. Your messages now use your details.", "Guardado. Tus mensajes ya usan tus datos.")); const k = crm.sheet; if (k) openSheet(k.kind, k.id, true); } catch (_) { toastMsg(L("Couldn't save. Try again.", "No se pudo guardar. Intenta de nuevo.")); }
+  }
+  else if (e.target.id === "cform") {
+    const fd = new FormData(e.target), id = crm.sheet.id;
+    const old = crm.rows.find(x => x.id === id) || crm.draft;
+    const c = {...old};
+    for (const k of ["name","company","role","email","linkedin","next","due","chat","notes"]) c[k] = String(fd.get(k) || "").trim();
+    if (!c.name) return;
+    if (!crm.rows.some(x => x.id === id)) logIt(c, "Contact created");
+    if ((old.stage || "To contact") !== crm.pendingStage || !crm.rows.some(x => x.id === id)) { c.stage = crm.pendingStage; if (crm.rows.some(x => x.id === id)) logIt(c, "Stage → " + c.stage); }
+    if (c.next !== (old.next || "") || c.due !== (old.due || "")) { c.nextDone = false; if (c.next) logIt(c, "Next step: " + c.next); }
+    crm.sheet = null; crm.draft = null; document.getElementById("sheet").innerHTML = "";
+    await putContact(c); toastMsg(lang === "es" ? "Guardado" : "Saved");
+  }
+});
+document.addEventListener("change", async e => {
+  const el = e.target;
+  if (el.dataset.move) await moveStage(el.dataset.move, el.value);
+  else if (el.dataset.done) { const c = crm.rows.find(x => x.id === el.dataset.done); if (c) { logIt(c, "Done: " + c.next); if (c.next === NEXT_RULES["Coffee chat done"].text) { c.next = KEEP_IN_TOUCH.text; c.due = addDays(today(), KEEP_IN_TOUCH.days); c.nextDone = false; logIt(c, "Next step: " + c.next); } else c.nextDone = true; await putContact(c); } }
+  else if (el.name === "chat" && el.closest("#cform") && NEXT_RULES[crm.pendingStage] && NEXT_RULES[crm.pendingStage].chat && el.value) { const f = el.form; f.elements.due.value = addDays(el.value, -1); if (!f.elements.next.value) f.elements.next.value = NEXT_RULES[crm.pendingStage].text; }
+});
+let dragId = null;
+document.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest(".ccard"); if (c) { dragId = c.dataset.id; e.dataTransfer.setData("text/plain", dragId); } });
+document.addEventListener("dragover", e => { const col = e.target.closest && e.target.closest(".col"); if (col && dragId) { e.preventDefault(); document.querySelectorAll(".col.over").forEach(x => x.classList.remove("over")); col.classList.add("over"); } });
+document.addEventListener("drop", e => { const col = e.target.closest && e.target.closest(".col"); if (col && dragId) { e.preventDefault(); const id = dragId; dragId = null; moveStage(id, col.dataset.stage); } });
+document.addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".col.over").forEach(x => x.classList.remove("over")); });
+addEventListener("hashchange", () => route());
+addEventListener("resize", drawWires);
+if (document.fonts) document.fonts.ready.then(drawWires);
+route();
+</script>

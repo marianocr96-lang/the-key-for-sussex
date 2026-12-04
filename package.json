@@ -1,0 +1,11 @@
+{
+  "name": "the-key-for-sussex",
+  "private": true,
+  "description": "Tech internship recruiting assistant and personal CRM for LBS MBA students (Claude artifact)",
+  "scripts": {
+    "build": "node build-key.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

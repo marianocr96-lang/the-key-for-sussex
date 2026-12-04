@@ -1,0 +1,970 @@
+{
+ "source": "LBS Career Centre MBA internship directories (MBA2023–MBA2026), counts only",
+ "employersWith2plus": [
+  {
+   "name": "Amazon",
+   "total": 80,
+   "uk": 46,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 29,
+    "MBA2024 (summer 2023)": 15,
+    "MBA2025 (summer 2024)": 16,
+    "MBA2026 (summer 2025)": 20
+   }
+  },
+  {
+   "name": "American Express",
+   "total": 30,
+   "uk": 30,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 5,
+    "MBA2024 (summer 2023)": 12,
+    "MBA2025 (summer 2024)": 6,
+    "MBA2026 (summer 2025)": 7
+   }
+  },
+  {
+   "name": "Google",
+   "total": 14,
+   "uk": 10,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 9,
+    "MBA2024 (summer 2023)": 2,
+    "MBA2025 (summer 2024)": 2,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "Mastercard",
+   "total": 10,
+   "uk": 10,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 3,
+    "MBA2024 (summer 2023)": 3,
+    "MBA2025 (summer 2024)": 2,
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Ori Biotech",
+   "total": 8,
+   "uk": 8,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 2,
+    "MBA2025 (summer 2024)": 3,
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Uber",
+   "total": 8,
+   "uk": 6,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 3,
+    "MBA2024 (summer 2023)": 2,
+    "MBA2025 (summer 2024)": 3
+   }
+  },
+  {
+   "name": "GoCardless",
+   "total": 6,
+   "uk": 6,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 3,
+    "MBA2024 (summer 2023)": 3
+   }
+  },
+  {
+   "name": "Ori Industries",
+   "total": 5,
+   "uk": 5,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2,
+    "MBA2025 (summer 2024)": 3
+   }
+  },
+  {
+   "name": "PolyAI",
+   "total": 5,
+   "uk": 5,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 4,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "Relay Technologies",
+   "total": 5,
+   "uk": 5,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 2,
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Samsung Global Strategy Group",
+   "total": 5,
+   "uk": 0,
+   "sub": "Electronics",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 3,
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "TikTok",
+   "total": 5,
+   "uk": 5,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1,
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Vodafone",
+   "total": 5,
+   "uk": 5,
+   "sub": "Telecommunications",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1,
+    "MBA2025 (summer 2024)": 3
+   }
+  },
+  {
+   "name": "Aily Labs",
+   "total": 4,
+   "uk": 4,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2,
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Planet",
+   "total": 4,
+   "uk": 4,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 4
+   }
+  },
+  {
+   "name": "R3",
+   "total": 4,
+   "uk": 4,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 4
+   }
+  },
+  {
+   "name": "Rakuten",
+   "total": 4,
+   "uk": 2,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2,
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "Spotify",
+   "total": 4,
+   "uk": 3,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 3
+   }
+  },
+  {
+   "name": "Wipro",
+   "total": 4,
+   "uk": 4,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1,
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "AGORA",
+   "total": 3,
+   "uk": 3,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 3
+   }
+  },
+  {
+   "name": "Co:Cubed",
+   "total": 3,
+   "uk": 3,
+   "sub": "Incubators/Accelerators",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Forest",
+   "total": 3,
+   "uk": 3,
+   "sub": "Mobility",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 2,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "Gaia",
+   "total": 3,
+   "uk": 3,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 3
+   }
+  },
+  {
+   "name": "Mendelian",
+   "total": 3,
+   "uk": 3,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 1,
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Metalynx",
+   "total": 3,
+   "uk": 3,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 3
+   }
+  },
+  {
+   "name": "OXcan",
+   "total": 3,
+   "uk": 3,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "Remigos",
+   "total": 3,
+   "uk": 3,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "The Emissions Capture Company",
+   "total": 3,
+   "uk": 3,
+   "sub": "ClimateTech",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 3
+   }
+  },
+  {
+   "name": "Tymit",
+   "total": 3,
+   "uk": 3,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Adobe",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "AIConfident",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Allye",
+   "total": 2,
+   "uk": 2,
+   "sub": "ClimateTech",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "Anecdote",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Apoha",
+   "total": 2,
+   "uk": 2,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "APTEM",
+   "total": 2,
+   "uk": 2,
+   "sub": "EdTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Better Dairy",
+   "total": 2,
+   "uk": 2,
+   "sub": "FoodTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "Bezos.ai",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Blockstone Capital",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "Capchase",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "cargo.one",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "CDP",
+   "total": 2,
+   "uk": 2,
+   "sub": "CleanTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "Circ",
+   "total": 2,
+   "uk": 1,
+   "sub": "CleanTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "CoMind",
+   "total": 2,
+   "uk": 2,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "Corpay",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Digital Boost",
+   "total": 2,
+   "uk": 2,
+   "sub": "EdTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "Duolingo",
+   "total": 2,
+   "uk": 0,
+   "sub": "EdTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "GlassPoint Inc",
+   "total": 2,
+   "uk": 2,
+   "sub": "CleanTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "GoodMora",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Granular Energy",
+   "total": 2,
+   "uk": 2,
+   "sub": "ClimateTech",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "HelloFresh",
+   "total": 2,
+   "uk": 2,
+   "sub": "FoodTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "Herby Box",
+   "total": 2,
+   "uk": 2,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "IG Group",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "Ignition",
+   "total": 2,
+   "uk": 1,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "Ki Hydrogen Ltd",
+   "total": 2,
+   "uk": 2,
+   "sub": "CleanTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "KINETIC",
+   "total": 2,
+   "uk": 2,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Kleene.ai",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Kolleno",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "LENDABLE",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "Lifted",
+   "total": 2,
+   "uk": 2,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "Marshmallow",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Mastercard Advisors",
+   "total": 2,
+   "uk": 0,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 1,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Math Labs Research",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "Meta",
+   "total": 2,
+   "uk": 1,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 2
+   }
+  },
+  {
+   "name": "myTamarin",
+   "total": 2,
+   "uk": 2,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "Procure Ai",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Remitly",
+   "total": 2,
+   "uk": 2,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "Smart Bricks",
+   "total": 2,
+   "uk": 1,
+   "sub": "PropTech",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "StellarPay",
+   "total": 2,
+   "uk": 1,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Stuart",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "Tab",
+   "total": 2,
+   "uk": 2,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Tendable",
+   "total": 2,
+   "uk": 2,
+   "sub": "HealthTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  },
+  {
+   "name": "Thema",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 2
+   }
+  },
+  {
+   "name": "Toptal",
+   "total": 2,
+   "uk": 2,
+   "sub": "Internet/E-Commerce",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 2
+   }
+  },
+  {
+   "name": "Unify",
+   "total": 2,
+   "uk": 2,
+   "sub": "EdTech",
+   "cohorts": {
+    "MBA2024 (summer 2023)": 1,
+    "MBA2025 (summer 2024)": 1
+   }
+  },
+  {
+   "name": "Visa",
+   "total": 2,
+   "uk": 1,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2025 (summer 2024)": 1,
+    "MBA2026 (summer 2025)": 1
+   }
+  },
+  {
+   "name": "Wolters Kluwer",
+   "total": 2,
+   "uk": 2,
+   "sub": "Information Technology",
+   "cohorts": {
+    "MBA2026 (summer 2025)": 2
+   }
+  },
+  {
+   "name": "Xepelin",
+   "total": 2,
+   "uk": 0,
+   "sub": "FinTech",
+   "cohorts": {
+    "MBA2023 (summer 2022)": 1,
+    "MBA2024 (summer 2023)": 1
+   }
+  }
+ ],
+ "employerCount": 274,
+ "cohorts": [
+  {
+   "cohort": "MBA2023 (summer 2022)",
+   "internships": 468,
+   "tech": 172,
+   "techUK": 144,
+   "subsectors": [
+    [
+     "Internet/E-Commerce",
+     52
+    ],
+    [
+     "FinTech",
+     35
+    ],
+    [
+     "Information Technology",
+     33
+    ],
+    [
+     "HealthTech",
+     28
+    ],
+    [
+     "EdTech",
+     7
+    ],
+    [
+     "FoodTech",
+     6
+    ],
+    [
+     "CleanTech",
+     5
+    ],
+    [
+     "PropTech",
+     2
+    ],
+    [
+     "Electronics",
+     2
+    ],
+    [
+     "Incubators/Accelerators",
+     1
+    ],
+    [
+     "Telecommunications",
+     1
+    ]
+   ]
+  },
+  {
+   "cohort": "MBA2024 (summer 2023)",
+   "internships": 395,
+   "tech": 136,
+   "techUK": 105,
+   "subsectors": [
+    [
+     "FinTech",
+     38
+    ],
+    [
+     "Information Technology",
+     35
+    ],
+    [
+     "Internet/E-Commerce",
+     22
+    ],
+    [
+     "CleanTech",
+     12
+    ],
+    [
+     "HealthTech",
+     11
+    ],
+    [
+     "FoodTech",
+     4
+    ],
+    [
+     "Mobility",
+     3
+    ],
+    [
+     "Electronics",
+     3
+    ],
+    [
+     "Incubators/Accelerators",
+     2
+    ],
+    [
+     "PropTech",
+     2
+    ],
+    [
+     "EdTech",
+     2
+    ],
+    [
+     "Telecommunications",
+     2
+    ]
+   ]
+  },
+  {
+   "cohort": "MBA2025 (summer 2024)",
+   "internships": 377,
+   "tech": 121,
+   "techUK": 98,
+   "subsectors": [
+    [
+     "Information Technology",
+     30
+    ],
+    [
+     "Internet/E-Commerce",
+     27
+    ],
+    [
+     "FinTech",
+     18
+    ],
+    [
+     "HealthTech",
+     17
+    ],
+    [
+     "ClimateTech",
+     12
+    ],
+    [
+     "EdTech",
+     5
+    ],
+    [
+     "Telecommunications",
+     4
+    ],
+    [
+     "Mobility",
+     3
+    ],
+    [
+     "Electronics",
+     2
+    ],
+    [
+     "Incubators/Accelerators",
+     1
+    ],
+    [
+     "PropTech",
+     1
+    ],
+    [
+     "FoodTech",
+     1
+    ]
+   ]
+  },
+  {
+   "cohort": "MBA2026 (summer 2025)",
+   "internships": 310,
+   "tech": 104,
+   "techUK": 84,
+   "subsectors": [
+    [
+     "Information Technology",
+     38
+    ],
+    [
+     "FinTech",
+     30
+    ],
+    [
+     "HealthTech",
+     10
+    ],
+    [
+     "Internet/E-Commerce",
+     9
+    ],
+    [
+     "ClimateTech",
+     7
+    ],
+    [
+     "PropTech",
+     4
+    ],
+    [
+     "Electronics",
+     3
+    ],
+    [
+     "EdTech",
+     2
+    ],
+    [
+     "Mobility",
+     1
+    ]
+   ]
+  }
+ ]
+}
